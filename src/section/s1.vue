@@ -1,8 +1,8 @@
 <template>
   <article class="s1 relative" id="s1">
-    <!--   --> <picture>
+    <!--  <picture>
       <source  srcset="./s1/mo.png" type="image/png" media="(max-width: 767px)">
-      <img src="./s1/pc.png" class="t0"></picture>
+      <img src="./s1/pc.png" class="t0"></picture> --> 
 
 
       <img src="./s1/bg.webp" class="bg">
