@@ -8,8 +8,8 @@ export default {
     googleSrc: "https://www.google.com/maps?q=%E5%8F%B0%E5%8D%97%E5%B8%82%E6%9D%B1%E5%8D%80%E4%B8%AD%E8%8F%AF%E6%9D%B1%E8%B7%AF%E4%B8%80%E6%AE%B5%20%26%20%E5%B9%B3%E5%AF%A6%E4%B8%83%E8%A1%97&output=embed",
     googleLink: "https://www.google.com/maps/search/?api=1&query=%E5%8F%B0%E5%8D%97%E5%B8%82%E6%9D%B1%E5%8D%80%E4%B8%AD%E8%8F%AF%E6%9D%B1%E8%B7%AF%E4%B8%80%E6%AE%B5%20%26%20%E5%B9%B3%E5%AF%A6%E4%B8%83%E8%A1%97",
     phone: "06-2008822",
-  fbLink: "https://www.facebook.com/",
-  fbMessage: "https://m.me/",
+  fbLink: "https://www.facebook.com/61596533107336",
+  fbMessage: "https://m.me/61596533107336",
  // line: "https://lin.ee/qakWswp",
   caseName: caseName,
   houseInfos: [
