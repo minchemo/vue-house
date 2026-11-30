@@ -5,7 +5,7 @@
       <img src="./s1/pc.png" class="t0"></picture>
 
 
-      <img src="./s1/bg.png" class="bg">
+      <img src="./s1/bg.webp" class="bg">
 
       <img src="./s1/img.png" class="img">
     <img src="./s1/slogo.svg" class="slogo" data-aos="zoom-in" data-aos-delay="0">
@@ -51,9 +51,6 @@
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  // background: url("./s1/bg.png") 50% 50%;
-  // background-size: 100% auto;
-  // overflow: hidden;
 
   @media screen and (min-width: 768px) {
     height: 100vh;
