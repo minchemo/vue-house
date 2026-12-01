@@ -162,6 +162,7 @@
 }
   .img {
     position: absolute;
+    pointer-events: none; // 裝飾圖不擋下方按鈕的滑入/點擊
     width: sizem(480);
       bottom: 0;
       right:  0;

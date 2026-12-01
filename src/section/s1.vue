@@ -10,7 +10,7 @@
       <img src="./s1/img.png" class="img">
     <img src="./s1/slogo.svg" class="slogo" data-aos="zoom-in" data-aos-delay="0">
     <img src="./s1/logo.svg " class="logo" data-aos="zoom-in" data-aos-delay="0">
-    <img src="./s1/t1.svg" class="t1" data-aos="zoom-in" data-aos-delay="400">
+    <img src="./s1/t2.svg" class="t1" data-aos="zoom-in" data-aos-delay="400">
     
     <div class="button" data-aos="zoom-in" data-aos-delay="600" @click="scrollTo('.order')">
       立即預約
@@ -147,9 +147,9 @@
     top: sizem(336);
     left:0;right: 0;
     margin: auto;
-    width: sizem(145);
+    width: sizem(75);
     color: #133C36;
-    font-size: sizem(15);
+    font-size: sizem(12);
     text-align: center;
     letter-spacing: 0.2em;
     line-height: 2.5;
@@ -162,11 +162,12 @@
     @media screen and (min-width: 768px) {
       display: none;
     }
-    &:hover{
+  /*  &:hover{
       background: #133C36;
     border: 1px solid #133C36;
     color: #ffe893;
     }
+    */
     }
 
 
