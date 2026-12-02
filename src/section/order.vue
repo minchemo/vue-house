@@ -101,7 +101,7 @@
       <Policy />
 
       <!-- recaptcha -->
-      <vue-recaptcha class="flex justify-center mt-8 relative z-10" :sitekey="info.recaptcha_site_key_v2"
+      <vue-recaptcha ref="recaptchaRef" class="flex justify-center mt-8 relative z-10" :sitekey="info.recaptcha_site_key_v2"
         @verify="onRecaptchaVerify" @expired="onRecaptchaExpired" />
 
       <!-- submit -->
@@ -401,6 +401,7 @@ import { useToast } from "vue-toastification"
 const toast = useToast()
 const sending = ref(false)
 const submitted = ref(false)
+const recaptchaRef = ref(null)
 
 const globals = getCurrentInstance().appContext.config.globalProperties
 const isMobile = computed(() => globals.$isMobile())
@@ -691,9 +692,12 @@ const send = async () => {
     window.location.href = "formThanks"
   } catch (err) {
     console.error("A 系統送出失敗:", err)
-    toast.error("送出失敗，請稍後再試")
+    toast.error("送出失敗，請重新勾選「我不是機器人」後再試一次")
+    // reCAPTCHA token 只能用一次，失敗要重置
+    formData.r_verify = false
+    recaptchaRef.value?.reset?.()
     sending.value = false
     submitted.value = false
   }
 }
-</script>
+</script>
