@@ -1,0 +1,39 @@
+<!--
+src: 'https://softpark.tw/',
+title: '巨城散步圈 您的溫適花園｜2-3房｜官網',
+description: '住在新竹核心，享受巨城便利，新的舒活城識正崛起，由昌益品牌輕盈打造，一場專屬的溫適花園，Soft Living專為您而來 03-5717088',
+keyword: '新竹巨城,昌益,新竹買房,新竹車站建案,三民國中學區房',
+image: 'https://softpark.tw/og.png',
+-->
+
+<!-- 基本 SEO 設定 -->
+<title>巨城散步圈 您的溫適花園｜2-3房｜官網</title>
+<meta name="description" content="住在新竹核心，享受巨城便利，新的舒活城識正崛起，由昌益品牌輕盈打造，一場專屬的溫適花園，Soft Living專為您而來 03-5717088">
+<meta name="keywords" content="新竹巨城,昌益,新竹買房,新竹車站建案,三民國中學區房">
+<link rel="canonical" href="https://softpark.tw/">
+
+<!-- Open Graph (社群分享 / LINE / Facebook) -->
+<meta property="og:locale" content="zh_TW">
+<meta property="og:type" content="website">
+<meta property="og:title" content="巨城散步圈 您的溫適花園｜2-3房｜官網">
+<meta property="og:description" content="住在新竹核心，享受巨城便利，新的舒活城識正崛起，由昌益品牌輕盈打造，一場專屬的溫適花園，Soft Living專為您而來 03-5717088">
+<meta property="og:site_name" content="巨城散步圈 您的溫適花園｜2-3房｜官網">
+<meta property="og:url" content="https://softpark.tw/">
+
+<!-- 社群分享圖片 (LINE / FB 預覽圖)：public 放 og.png (1200x630) 後再打開
+<meta property="og:image" content="https://softpark.tw/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="巨城散步圈 您的溫適花園｜2-3房｜官網">
+-->
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="巨城散步圈 您的溫適花園｜2-3房｜官網">
+<meta name="twitter:description" content="住在新竹核心，享受巨城便利，新的舒活城識正崛起，由昌益品牌輕盈打造，一場專屬的溫適花園，Soft Living專為您而來 03-5717088">
+<!-- <meta name="twitter:image" content="https://softpark.tw/og.png"> -->
+
+<!-- 結構化資料 / Schema.org -->
+<meta itemprop="name" content="巨城散步圈 您的溫適花園｜2-3房｜官網">
+<meta itemprop="description" content="住在新竹核心，享受巨城便利，新的舒活城識正崛起，由昌益品牌輕盈打造，一場專屬的溫適花園，Soft Living專為您而來 03-5717088">
+<!-- <meta itemprop="image" content="https://softpark.tw/og.png"> -->
