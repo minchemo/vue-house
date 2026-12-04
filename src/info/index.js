@@ -6,8 +6,8 @@ export default {
   address2: "導航地址", //map點下確認的--- 如空白會顯示"導航地址"
   address: "新北市新莊區中原路189之1號對面",
   googleSrc:
-    "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3614.3998809140135!2d121.4526788!3d25.0544323!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3442a90035ec62d1%3A0x821cc34552d0a24e!2z5paH6I-v6IuR!5e0!3m2!1szh-TW!2stw!4v1777014884074!5m2!1szh-TW!2stw",
-  googleLink: "https://maps.app.goo.gl/CgrbpKCFXH8LJpYFA",
+    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7228.800945082178!2d121.44721378617443!3d25.054412237467602!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3442a99b99f91153%3A0x27819cc683163bc3!2z5paH6I-v6IuR5bu656-J5Z-65Zyw!5e0!3m2!1szh-TW!2stw!4v1796364761565!5m2!1szh-TW!2stw",
+  googleLink: "https://maps.app.goo.gl/pPMiM9o6HFjxMt7F7",
   phone: "02-2279-1188",
   fbLink: "https://www.facebook.com/61554320400557",
   fbMessage: "https://m.me/61554320400557",
