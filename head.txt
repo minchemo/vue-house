@@ -1,0 +1,38 @@
+<!--
+src: 'https://wen.debang.tw',
+title: '文華苑｜副都中心天生為王｜官網',
+description: '文華苑：百利唯一地 眾勢成一王，新莊副都心這一席不會在有了；接待會館：新北市新莊區中原路101號對面；連絡電話：02-2279-1188',
+keyword: '文華苑,新莊建案,新莊買房,副都心買房,副都心建案',
+image: 'https://wen.debang.tw/og.png',
+-->
+
+<!-- 基本 SEO 設定 -->
+<title>文華苑｜副都中心天生為王｜官網</title>
+<meta name="description" content="文華苑：百利唯一地 眾勢成一王，新莊副都心這一席不會在有了；接待會館：新北市新莊區中原路101號對面；連絡電話：02-2279-1188">
+<meta name="keywords" content="文華苑,新莊建案,新莊買房,副都心買房,副都心建案">
+<link rel="canonical" href="https://wen.debang.tw">
+
+<!-- Open Graph (社群分享 / LINE / Facebook) -->
+<meta property="og:locale" content="zh_TW">
+<meta property="og:type" content="website">
+<meta property="og:title" content="文華苑｜副都中心天生為王｜官網">
+<meta property="og:description" content="文華苑：百利唯一地 眾勢成一王，新莊副都心這一席不會在有了；接待會館：新北市新莊區中原路101號對面；連絡電話：02-2279-1188">
+<meta property="og:site_name" content="文華苑｜副都中心天生為王｜官網">
+<meta property="og:url" content="https://wen.debang.tw">
+
+<!-- 社群分享圖片 (LINE / FB 預覽圖) -->
+<meta property="og:image" content="https://wen.debang.tw/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="文華苑｜副都中心天生為王｜官網">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="文華苑｜副都中心天生為王｜官網">
+<meta name="twitter:description" content="文華苑：百利唯一地 眾勢成一王，新莊副都心這一席不會在有了；接待會館：新北市新莊區中原路101號對面；連絡電話：02-2279-1188">
+<meta name="twitter:image" content="https://wen.debang.tw/og.png">
+
+<!-- 結構化資料 / Schema.org -->
+<meta itemprop="name" content="文華苑｜副都中心天生為王｜官網">
+<meta itemprop="description" content="文華苑：百利唯一地 眾勢成一王，新莊副都心這一席不會在有了；接待會館：新北市新莊區中原路101號對面；連絡電話：02-2279-1188">
+<meta itemprop="image" content="https://wen.debang.tw/og.png">

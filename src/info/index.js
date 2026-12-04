@@ -32,26 +32,47 @@ export default {
     title: "我想了解",
     subTitle: "歡迎預約，將有專人與您聯絡，我們將竭誠為您服務",
   },
+  // 控制表單欄位
+  //性別
+  formConfig: {
+    gender: {
+      enabled: false,    // ✅ 控制顯示 / 隱藏
+      required: false    // ✅ 是否必填（通常不會必填）
+    }
+  },
   //底下2個 沒項目就會隱藏
   selectFields: {
     room_type: {
       title: "需求",
+      type: "select",
       hold: "請選擇房型",
       option: ["兩房", "三房", "店面", "其他"],
-      bypass: false,
+      required: false,
     },
     budget: {
       title: "預算",
+      type: "select",
       hold: "請選擇區間",
       option: ["1500-1800萬",
         "1800-2000萬",
         "2000-2200萬",
         "2200-2500萬",
         "2500萬以上"],
-      //bypass: true, //必填開啟使用
+      required: false,
     },
   },
-    navList: [
+  //縣市地區
+  locationConfig: {
+    city: {
+      enabled: true,
+      required: false
+    },
+    area: {
+      enabled: true,     // ⚠️ 不能單獨 true
+      required: false
+    }
+  },
+  navList: [
     {
       name: "國家級副都心",
       target: ".s2",
