@@ -31,21 +31,31 @@ export default {
         title: "預約賞屋",
         //   subTitle: "歡迎預約，將有專人與您聯絡，我們將竭誠為您服務",
     },
+    // 控制表單欄位
+    //性別
+    formConfig: {
+        gender: {
+            enabled: false,    // ✅ 控制顯示 / 隱藏
+            required: false    // ✅ 是否必填（通常不會必填）
+        }
+    },
     // 底下2個 沒項目就會隱藏
     // 控制固定板的新欄位
     // room_type: ["兩房","三房"],
     selectFields: {
         room_type: {
           title: "需求房型",
+          type: "select",
           hold: "請選擇房型",
           option: ["1房", "1+1房", "2房"],
-          bypass:false,
+          required: false,
         },
         budget: {
           title: "購屋預算",
+          type: "select",
           hold: "請選擇區間",
           option: ["700-1000萬"],
-          bypass:false, //必填開啟使用
+          required: false,
         },
         /*
         use_type: {
@@ -55,6 +65,17 @@ export default {
       },
         */
   },
+    //縣市地區
+    locationConfig: {
+        city: {
+            enabled: true,
+            required: false
+        },
+        area: {
+            enabled: true,     // ⚠️ 不能單獨 true
+            required: false
+        }
+    },
 
     navList: [
         {
@@ -101,4 +122,4 @@ export default {
         type: 'btn'
     },
     ],
-}
+}

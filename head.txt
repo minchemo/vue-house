@@ -1,0 +1,38 @@
+<!--
+src: 'https://cloud.smilehouse.tw',
+title: '微笑雲朵｜國民運動中心，成大醫院｜官網',
+description: '微笑雲朵：斗六國民運動中心及成大醫院旁，斗六藝術水岸園區',
+keyword: '微笑雲朵,斗六建案,雲林新成屋,斗六成屋,雲林建案',
+image: 'https://cloud.smilehouse.tw/og.png',
+-->
+
+<!-- 基本 SEO 設定 -->
+<title>微笑雲朵｜國民運動中心，成大醫院｜官網</title>
+<meta name="description" content="微笑雲朵：斗六國民運動中心及成大醫院旁，斗六藝術水岸園區">
+<meta name="keywords" content="微笑雲朵,斗六建案,雲林新成屋,斗六成屋,雲林建案">
+<link rel="canonical" href="https://cloud.smilehouse.tw">
+
+<!-- Open Graph (社群分享 / LINE / Facebook) -->
+<meta property="og:locale" content="zh_TW">
+<meta property="og:type" content="website">
+<meta property="og:title" content="微笑雲朵｜國民運動中心，成大醫院｜官網">
+<meta property="og:description" content="微笑雲朵：斗六國民運動中心及成大醫院旁，斗六藝術水岸園區">
+<meta property="og:site_name" content="微笑雲朵｜國民運動中心，成大醫院｜官網">
+<meta property="og:url" content="https://cloud.smilehouse.tw">
+
+<!-- 社群分享圖片 (LINE / FB 預覽圖) -->
+<meta property="og:image" content="https://cloud.smilehouse.tw/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="微笑雲朵｜國民運動中心，成大醫院｜官網">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="微笑雲朵｜國民運動中心，成大醫院｜官網">
+<meta name="twitter:description" content="微笑雲朵：斗六國民運動中心及成大醫院旁，斗六藝術水岸園區">
+<meta name="twitter:image" content="https://cloud.smilehouse.tw/og.png">
+
+<!-- 結構化資料 / Schema.org -->
+<meta itemprop="name" content="微笑雲朵｜國民運動中心，成大醫院｜官網">
+<meta itemprop="description" content="微笑雲朵：斗六國民運動中心及成大醫院旁，斗六藝術水岸園區">
+<meta itemprop="image" content="https://cloud.smilehouse.tw/og.png">
