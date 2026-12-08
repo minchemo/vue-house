@@ -32,14 +32,34 @@ export default {
         subTitle: "若想了解更多資訊，歡迎填寫表單或來電洽詢，將由專人為您服務，謝謝！",
         subTitle_mo: "若想了解更多資訊，歡迎填寫表單或來電洽詢<br>將由專人為您服務，謝謝！",
     },
+    // 控制表單欄位
+    //性別
+    formConfig: {
+        gender: {
+            enabled: false,    // ✅ 控制顯示 / 隱藏
+            required: false    // ✅ 是否必填（通常不會必填）
+        }
+    },
     //底下2個 沒項目就會隱藏
     selectFields: {
         room_type: {
             title: "需求房型",
+            type: "select",
             hold: "請選擇房型",
             option: ["兩房", "三房", "透天", "店面"],
-            bypass: false,
+            required: false,
         },
+    },
+    //縣市地區
+    locationConfig: {
+        city: {
+            enabled: true,
+            required: false
+        },
+        area: {
+            enabled: true,     // ⚠️ 不能單獨 true
+            required: false
+        }
     },
 
     navList: [{
@@ -87,4 +107,4 @@ export default {
     },
     ],
 
-}
+}
