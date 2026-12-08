@@ -33,6 +33,27 @@ export default {
         title: "預約賞屋",
         subTitle: "",
     },
+    // 控制表單欄位
+    //性別
+    formConfig: {
+        gender: {
+            enabled: false,    // ✅ 控制顯示 / 隱藏
+            required: false    // ✅ 是否必填（通常不會必填）
+        }
+    },
+    //各種欄位（本案無）
+    selectFields: {},
+    //縣市地區
+    locationConfig: {
+        city: {
+            enabled: true,
+            required: false
+        },
+        area: {
+            enabled: true,     // ⚠️ 不能單獨 true
+            required: false
+        }
+    },
     navList: [{
         name: "理想啟城",
         target: ".s2",
@@ -55,4 +76,4 @@ export default {
         offset: "",
     }
     ],
-}
+}

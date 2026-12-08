@@ -13,16 +13,16 @@
 				GOOD PUBLIC TRANSPORT
 			</div>
 			<div class="t1" data-aos="fade-up" data-aos-delay="0">
-				蘆洲下一站 到站就到家
+				<br v-if="!$isMobile()">蘆洲下一站 到站就到家
 				<svg class="group-1" width="82" height="38" viewBox="0 0 82 38" fill="none"
 					xmlns="http://www.w3.org/2000/svg">
 					<path d="M82 -1.43945e-05L40.8057 37.2727L3.34789e-06 -2.15632e-05" stroke="#FF3EA1" stroke-width="2" />
 				</svg>
-			</div>
+			</div><div class="t3" v-if="!$isMobile()"><br><br><br><br><br><br><br><br></div><!-- 
 			<div class="t2" data-aos="fade-up" data-aos-delay="100">新北重磅軌道建設，五泰輕軌增值列車啟動</div>
 			<div class="t3" data-aos="fade-up" data-aos-delay="200">
-				買房跟著捷運走，財富一定有！洲子洋將迎來連貫新北市最重要的交通骨幹五泰輕軌，今年4月已正式拍板核定，預計6年內完工通車，未來不僅銜接含金量最高的板南線，打造交通燙金區，同時串聯捷運中和新蘆線、捷運北環段、機場捷運線。「理享城」散步3分鐘就到捷運F06站，5分鐘蘆洲捷運一站到家，不管出國門或是連結松江南京、士林石牌、台北車站，都能快速悠遊。
-			</div>
+				買房跟著捷運走，財富一定有！洲子洋將迎來連貫新北市最重要的交通骨幹五泰輕軌，今年4月已正式拍板核定，預計6年內完工通車，未來不僅銜接含金量最高的板南線，打造交通燙金區，同時串聯捷運中和新蘆線、捷運北環段、機場捷運線。「理享城」不管出國門或是連結松江南京、士林石牌、台北車站，都能快速悠遊。
+			</div> -->
 		</div>
 		<div class="slider-box">
 			<div class="arrows" v-if="$isMobile()">
@@ -280,14 +280,15 @@
 
 	.s6 {
 	width: 100%;
-	height: sizem(1336);
+	height: sizem(1036);
 	padding: 0 sizem(30);
 	padding-top: 0;
 
 	.map {
 		@apply absolute; 
 		left: 0;
-		top: sizem(350);
+		top: sizem(150);
+		//top: sizem(350);
 
 		img {
 			@apply absolute;
@@ -499,7 +500,7 @@ const items = [
 		img: isMobile.value ? new URL("../section/s6/1m.webp", import.meta.url).href : new URL("../section/s6/1.webp", import.meta.url).href
 	},
 	{
-		caption: '五泰輕軌',
+		caption: '示意圖',
 		img: isMobile.value ? new URL("../section/s6/2m.webp", import.meta.url).href : new URL("../section/s6/2.webp", import.meta.url).href
 	},
 	{
