@@ -1,0 +1,38 @@
+<!--
+src: 'https://crois-sant.tw/',
+title: '可頌｜小檜溪核心綠線G09中正力行站｜官網',
+description: '32 -46坪水岸公園景觀住宅，永久棟距，綠覆蓋率最高重劃區，接待中心：桃園市桃園區青溪二路115號，預約專線：03-331-8888',
+keyword: '小檜溪建案,青溪特區,重劃區推薦建案,可頌,國源建設',
+image: 'https://crois-sant.tw/og.jpg',
+-->
+
+<!-- 基本 SEO 設定 -->
+<title>可頌｜小檜溪核心綠線G09中正力行站｜官網</title>
+<meta name="description" content="32 -46坪水岸公園景觀住宅，永久棟距，綠覆蓋率最高重劃區，接待中心：桃園市桃園區青溪二路115號，預約專線：03-331-8888">
+<meta name="keywords" content="小檜溪建案,青溪特區,重劃區推薦建案,可頌,國源建設">
+<link rel="canonical" href="https://crois-sant.tw/">
+
+<!-- Open Graph (社群分享 / LINE / Facebook) -->
+<meta property="og:locale" content="zh_TW">
+<meta property="og:type" content="website">
+<meta property="og:title" content="可頌｜小檜溪核心綠線G09中正力行站｜官網">
+<meta property="og:description" content="32 -46坪水岸公園景觀住宅，永久棟距，綠覆蓋率最高重劃區，接待中心：桃園市桃園區青溪二路115號，預約專線：03-331-8888">
+<meta property="og:site_name" content="可頌｜小檜溪核心綠線G09中正力行站｜官網">
+<meta property="og:url" content="https://crois-sant.tw/">
+
+<!-- 社群分享圖片 (LINE / FB 預覽圖) -->
+<meta property="og:image" content="https://crois-sant.tw/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="可頌｜小檜溪核心綠線G09中正力行站｜官網">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="可頌｜小檜溪核心綠線G09中正力行站｜官網">
+<meta name="twitter:description" content="32 -46坪水岸公園景觀住宅，永久棟距，綠覆蓋率最高重劃區，接待中心：桃園市桃園區青溪二路115號，預約專線：03-331-8888">
+<meta name="twitter:image" content="https://crois-sant.tw/og.jpg">
+
+<!-- 結構化資料 / Schema.org -->
+<meta itemprop="name" content="可頌｜小檜溪核心綠線G09中正力行站｜官網">
+<meta itemprop="description" content="32 -46坪水岸公園景觀住宅，永久棟距，綠覆蓋率最高重劃區，接待中心：桃園市桃園區青溪二路115號，預約專線：03-331-8888">
+<meta itemprop="image" content="https://crois-sant.tw/og.jpg">
