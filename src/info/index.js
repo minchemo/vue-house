@@ -1,6 +1,8 @@
 const caseName = "豐邑匯禮"
 
 export default {
+  caseid: "", // ⚠️ 待補：A / B 共用代號（UUID）
+  case_code: "fongyi-huili", // 舊系統代號（原 contact-form.php）
   meta: {
     title: caseName,
     description: caseName,
@@ -33,9 +35,41 @@ export default {
     title: "我想了解",
     subTitle: "歡迎預約，將有專人與您聯絡，我們將竭誠為您服務",
   },
-  //底下2個 沒項目就會隱藏
-    room_type: ["兩房","三房","四房","其他"],
-    budget: ["1500-2000萬","2001-3000萬","3001-4000萬","4001-5000萬","5000萬以上"],
+  // 控制表單欄位
+  formConfig: {
+    gender: {
+      enabled: false,
+      required: false
+    }
+  },
+  // 房型 / 預算（order.vue 原本的版型，選項改從這裡讀）
+  selectFields: {
+    room_type: {
+      title: "需求房型",
+      type: "select",
+      hold: "請選擇房型",
+      option: ["兩房","三房","四房","其他"],
+      required: false, // 舊版標「(必填)」但實際沒檢查，維持原行為
+    },
+    budget: {
+      title: "購屋預算",
+      type: "select",
+      hold: "請選擇預算",
+      option: ["1500-2000萬","2001-3000萬","3001-4000萬","4001-5000萬","5000萬以上"],
+      required: false,
+    },
+  },
+  //縣市地區
+  locationConfig: {
+    city: {
+      enabled: true,
+      required: false
+    },
+    area: {
+      enabled: true,     // ⚠️ 不能單獨 true
+      required: false
+    }
+  },
   navList: [
     {
       name: "金質品牌",

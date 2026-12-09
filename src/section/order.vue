@@ -54,7 +54,7 @@
               @input="(event) => (formData.phone = event.target.value)"
           /></label>
 
-          <label class="row" v-if="info.room_type"
+          <label class="row" v-if="selectFields.room_type"
             ><span>需求房型<span>(必填)</span></span>
             <select
               class="select w-full rounded-none"
@@ -62,12 +62,12 @@
             >
               <option value="" selected disabled>請選擇房型</option>
               <option
-                v-for="room in info.room_type"
+                v-for="room in selectFields.room_type.option"
                 :value="room"
                 v-text="room" :key="room"
               ></option></select
           ></label>
-          <label class="row" v-if="info.budget.length > 0"
+          <label class="row" v-if="selectFields.budget"
             ><span>購屋預算<span>(必填)</span></span>
             <select
               class="select w-full rounded-none bg-white"
@@ -75,13 +75,13 @@
             >
               <option value="" selected disabled>請選擇預算</option>
               <option
-                v-for="budget in info.budget"
+                v-for="budget in selectFields.budget.option"
                 :value="budget"
                 v-text="budget" :key="budget"
               ></option>
             </select>
           </label>
-          <label class="row"
+          <label class="row" v-if="info.locationConfig?.city?.enabled"
             ><span>居住縣市<span>(必填)</span></span>
             <select class="select w-full rounded-none" v-model="formData.city">
               <option value="" selected disabled>請選擇城市</option>
@@ -90,7 +90,7 @@
               </option>
             </select></label
           >
-          <label class="row"
+          <label class="row" v-if="info.locationConfig?.area?.enabled"
             ><span>居住地區<span>(必填)</span></span>
             <select class="select w-full rounded-none" v-model="formData.area">
               <option value="" selected disabled>請選擇地區</option>
@@ -122,8 +122,8 @@
       <Policy />
 
       <!-- Recaptcha -->
-      <vue-recaptcha class="flex justify-center mt-8 z-10" ref="recaptcha" :sitekey="info.recaptcha_site_key_v2"
-        @verify="onRecaptchaVerify" @expired="onRecaptchaUnVerify" />
+      <vue-recaptcha class="flex justify-center mt-8 z-10" ref="recaptchaRef" :sitekey="info.recaptcha_site_key_v2"
+        @verify="onRecaptchaVerify" @expired="onRecaptchaExpired" />
 
       <!-- Send -->
       <div class="send mt-8 mx-auto hover:scale-90 btn cursor-pointer" @click="send()">
@@ -461,177 +461,318 @@ background-image: linear-gradient(180deg, #83CCD3 38.5%, #7AC5CB 62.5%, #5FB3BD 
 </style>
 
 <script setup>
+// 2026-10-28 修正版
 import Policy from "@/section/form/policy.vue"
 import ContactInfo from "@/section/form/contactInfo.vue"
 import Map from "@/section/form/map.vue"
 import HouseInfo from "@/section/form/houseInfo.vue"
-/*
-import orderIntro from "@/section/order_intro.vue"
-import orderBadge from "@/section/order_badge.vue"
-*/
 
 import info from "@/info"
-
 import { cityList, renderAreaList } from "@/info/address.js"
-import { computed, ref, reactive, getCurrentInstance, watch, onMounted } from "vue"
+import { ref, reactive, watch, computed, getCurrentInstance } from "vue"
 import { VueRecaptcha } from "vue-recaptcha"
-
 import { useToast } from "vue-toastification"
+
+const toast = useToast()
+const sending = ref(false)
+const submitted = ref(false)
+const recaptchaRef = ref(null)
+
 const globals = getCurrentInstance().appContext.config.globalProperties
 const isMobile = computed(() => globals.$isMobile())
-const toast = useToast()
 
-const sending = ref(false)
+const selectFields = info.selectFields || {}
+const formConfig = info.formConfig || {}
+const locationConfig = info.locationConfig || {}
 
+// ==========================
+// 🔥 FORM DATA
+// ==========================
 const formData = reactive({
   name: "",
   phone: "",
-  room_type: "",
-  budget: "",
-  project: "",
-  people: "",
   email: "",
+  msg: "",
   city: "",
   area: "",
-  msg: "",
+  gender: "",
   policyChecked: false,
-  r_verify: true,
+  r_verify: false,
+
+  ...Object.keys(selectFields).reduce((acc, k) => {
+    acc[k] = ""
+    return acc
+  }, {})
 })
 
-//非必填
-const bypass = [
-  "project",
-  "msg",
-  "people",
-  "email",
-  "room_type",
-  "budget",
-  "city",
-  "area",
-]
+// ==========================
+// 🔥 FIELD LABEL MAP
+// ==========================
+const fieldLabelMap = {
+  name: "姓名",
+  phone: "手機",
+  email: "信箱",
+  gender: "性別",
+  city: "居住縣市",
+  area: "居住地區",
+  policyChecked: "個資聲明",
+  r_verify: "我不是機器人",
+  ...Object.fromEntries(
+    Object.entries(selectFields).map(([k, v]) => [k, v.title])
+  )
+}
 
-//中文對照
-const formDataRef = ref([
-  "姓名", //name
-  "手機", //phone
-  "房型", //room_type
-  "預算", //budget
-  "建案", //project
-  "服務專員", //people
-  "信箱", //email
-  "居住縣市", //city
-  "居住地區", //area
-  "備註訊息", //msg
-  "個資告知事項聲明", //policyChecked
-  "機器人驗證", //r_verify
-])
-
+// ==========================
+// 🔥 AREA LIST CONTROL
+// ==========================
 const areaList = ref([])
 
-watch(
-  () => formData.city,
-  (newVal, oldVal) => {
-    areaList.value = renderAreaList(newVal)
-    formData.area = areaList.value[0].value
+watch(() => formData.city, (val) => {
+  if (!val) {
+    formData.area = ""
+    areaList.value = []
+    return
   }
-)
 
-const onRecaptchaVerify = () => {
-  formData.r_verify = true
+  areaList.value = renderAreaList(val)
+  formData.area = ""
+})
+
+// ==========================
+// 🔥 REQUIRED RULE ENGINE
+// ==========================
+const isRequired = (key) => {
+  if (key === "name" || key === "phone") return true
+  if (key === "policyChecked") return true
+  if (key === "r_verify") return true
+  if (key === "gender") return formConfig.gender?.required
+  if (key === "city") return locationConfig.city?.required
+  if (key === "area") return locationConfig.area?.required
+
+  if (selectFields[key]) return selectFields[key].required
+
+  return false
 }
-const onRecaptchaUnVerify = () => {
+
+// ==========================
+// 🔥 RECAPTCHA
+// ==========================
+const onRecaptchaVerify = (token) => {
+  formData.r_verify = token
+}
+
+const onRecaptchaExpired = () => {
   formData.r_verify = false
+  toast.warning("驗證已過期")
 }
 
-const send = () => {
+// ==========================
+// 🔥 SUBMIT (正式發送)
+// ==========================
+const send = async () => {
   const urlParams = new URLSearchParams(window.location.search)
-  const utmSource = urlParams.get("utm_source")
-  const utmMedium = urlParams.get("utm_medium")
-  const utmContent = urlParams.get("utm_content")
-  const utmCampaign = urlParams.get("utm_campaign")
-  const time = new Date()
-  const year = time.getFullYear()
-  const month = time.getMonth() + 1
-  const day = time.getDate()
-  const hour = time.getHours()
-  const min = time.getMinutes()
-  const sec = time.getSeconds()
-  const date = `${year}-${month}-${day} ${hour}:${min}:${sec}`
 
-  const presend = new FormData()
-  let pass = true
-  let unfill = []
-  let idx = 0
+  const utmSource = urlParams.get("utm_source") || "null"
+  const utmMedium = urlParams.get("utm_medium") || "null"
+  const utmContent = urlParams.get("utm_content") || "null"
+  const utmCampaign = urlParams.get("utm_campaign") || "null"
 
-  //驗證
-  for (const [key, value] of Object.entries(formData)) {
-    if (!bypass.includes(key)) {
-      if (value == "" || value == false) {
-        unfill.push(formDataRef.value[idx])
-      }
+  const utm = {
+    utm_source: utmSource,
+    utm_medium: utmMedium,
+    utm_content: utmContent,
+    utm_campaign: utmCampaign
+  }
+
+  // 1. 性別標籤處理
+  if (formData.gender && formConfig.gender?.enabled) {
+    const tag = `(${formData.gender})`
+    if (!formData.name.includes(tag)) {
+      formData.name += tag
     }
-
-    idx++
-
-    presend.append(key, value)
   }
 
-  presend.append("utm_source", utmSource)
-  presend.append("utm_medium", utmMedium)
-  presend.append("utm_content", utmContent)
-  presend.append("utm_campaign", utmCampaign)
+  // 2. 必填欄位驗證
+  const unfill = []
+  for (const [key, value] of Object.entries(formData)) {
+    if (!isRequired(key)) continue
+    if (value === "" || value === false) {
+      unfill.push(key)
+    }
+  }
 
-  //有未填寫
-  if (unfill.length > 0) {
-    pass = false
-    toast.error(`「${unfill.join(", ")}」為必填或必選`)
+  if (unfill.length) {
+    const labels = unfill.map(k => fieldLabelMap[k] || k)
+    toast.error(`請填寫：${labels.join(", ")}`)
     return
   }
 
-  //手機驗證
-  const MobileReg = /^(09)[0-9]{8}$/
-  if (!formData.phone.match(MobileReg)) {
-    pass = false
-    toast.error(`手機格式錯誤 ( 09開頭10位數字 )`)
+  const phoneReg = /^(09)[0-9]{8}$/
+  if (!phoneReg.test(formData.phone)) {
+    toast.error("手機格式錯誤")
     return
   }
 
-  if (pass && !sending.value) {
-    sending.value = true
-    fetch(
-      `https://script.google.com/macros/s/AKfycbyQKCOhxPqCrLXWdxsAaAH06Zwz_p6mZ5swK80USQ/exec?name=${formData.name}
-      &phone=${formData.phone}
-      &room_type=${formData.room_type}
-      &budget=${formData.budget}
-      &people=${formData.people}
-      &project=${formData.project}
-      &email=${formData.email}
-      &cityarea=${formData.city}${formData.area}
-      &msg=${formData.msg}
-      &utm_source=${utmSource}
-      &utm_medium=${utmMedium}
-      &utm_content=${utmContent}
-      &utm_campaign=${utmCampaign}
-      &date=${date}
-      &campaign_name=${info.caseName}`,
-      {
-        method: "GET",
-      }
-    )
+  if (sending.value) return
+  sending.value = true
+  submitted.value = true
 
-    fetch("contact-form.php", {
+  // ====================================================
+  // 📦 1. A 系統資料組裝 (leads.lixin - 主要系統)
+  // ====================================================
+  // 留言：沒填時一律送「無留言」（B 系統留言空白會被擋）
+  const msgText = (formData.msg || "").trim() || "無留言"
+
+  const presendA = {
+    caseId: info.caseid,
+    form: {},
+    validation: {
+      siteKey: info.recaptcha_site_key_v2,
+      recaptchaToken: formData.r_verify
+    }
+  }
+
+  for (const [k, v] of Object.entries(formData)) {
+    if (["policyChecked", "r_verify"].includes(k)) continue
+    if (k === "area" && !v) continue
+    presendA.form[k] = v
+  }
+  presendA.form.note = msgText
+  delete presendA.form.msg
+  Object.assign(presendA.form, utm)
+
+  // ====================================================
+  // 📦 2. B 系統資料組裝 (service-sys - 舊系統)
+  // ====================================================
+  const presendB = new FormData()
+
+  // 基本標準欄位
+  presendB.append("name", formData.name || "")
+  presendB.append("phone", formData.phone || "")
+  if (formData.email) presendB.append("email", formData.email)
+  if (formData.gender) presendB.append("gender", formData.gender)
+  if (formData.city) presendB.append("city", formData.city)
+  if (formData.area) presendB.append("area", formData.area)
+
+  const assignedBFields = {
+    room_type: false,
+    budget: false
+  }
+  const extraFieldsForBMessage = []
+
+  // 走訪 selectFields 依據 apiB 歸類，多餘項目放入留言
+  for (const [key, fieldConfig] of Object.entries(selectFields)) {
+    const val = formData[key]
+    if (!val) continue
+
+    const label = fieldConfig.title || key
+    const targetBKey = fieldConfig.apiB || key
+
+    if (targetBKey === "room_type" && !assignedBFields.room_type) {
+      presendB.append("room_type", val)
+      assignedBFields.room_type = true
+    } else if (targetBKey === "budget" && !assignedBFields.budget) {
+      presendB.append("budget", val)
+      assignedBFields.budget = true
+    } else {
+      extraFieldsForBMessage.push(`${label}：${val}`)
+    }
+  }
+
+  // 留言組裝 (雙重傳遞 message 與 msg)
+  if (extraFieldsForBMessage.length > 0) {
+    extraFieldsForBMessage.push(`留言：${msgText}`)
+  } else {
+    extraFieldsForBMessage.push(msgText)
+  }
+
+  const combinedBMessage = extraFieldsForBMessage.join(" / ")
+  presendB.append("message", combinedBMessage)
+  presendB.append("msg", combinedBMessage)
+
+  // UTM 與案件號
+  Object.entries(utm).forEach(([k, v]) => presendB.append(k, v))
+  presendB.append(
+    "case_code",
+    info.case_code || info.caseid_j || info.caseid || ""
+  )
+
+  // ====================================================
+  // 📦 3. C 系統資料組裝 (Google Apps Script - 備份試算表)
+  // ====================================================
+  const dynamicMsgParts = []
+
+  for (const [key, fieldConfig] of Object.entries(selectFields)) {
+    const val = formData[key]
+    if (val) {
+      const label = fieldConfig.title || key
+      dynamicMsgParts.push(`${label}：${val}`)
+    }
+  }
+
+  if (dynamicMsgParts.length > 0) {
+    dynamicMsgParts.push(`留言：${msgText}`)
+  } else {
+    dynamicMsgParts.push(msgText)
+  }
+
+  const combinedCMsg = dynamicMsgParts.join(" / ")
+
+  const scriptParams = new URLSearchParams()
+  scriptParams.append("name", formData.name || "")
+  scriptParams.append("phone", formData.phone || "")
+  scriptParams.append("email", formData.email || "")
+  scriptParams.append("cityarea", `${formData.city || ""}${formData.area || ""}`)
+  scriptParams.append("msg", combinedCMsg)
+  scriptParams.append("utm_source", utmSource)
+  scriptParams.append("utm_medium", utmMedium)
+  scriptParams.append("utm_content", utmContent)
+  scriptParams.append("utm_campaign", utmCampaign)
+  const t = new Date(Date.now() + 8 * 60 * 60 * 1000)
+  const pad = (n) => String(n).padStart(2, "0")
+  const date = `${t.getUTCFullYear()}-${pad(t.getUTCMonth() + 1)}-${pad(t.getUTCDate())} ${pad(t.getUTCHours())}:${pad(t.getUTCMinutes())}:${pad(t.getUTCSeconds())}`
+  scriptParams.append("date", date)
+  scriptParams.append("campaign_name", info.caseName || "")
+
+  const scriptUrl = `https://script.google.com/macros/s/AKfycbyQKCOhxPqCrLXWdxsAaAH06Zwz_p6mZ5swK80USQ/exec?${scriptParams.toString()}`
+
+  // ====================================================
+  // 🚀 發送流程：ABC 
+  // ====================================================
+  try {
+    // C：備份，不等待
+    fetch(scriptUrl, {
+      method: "GET",
+      mode: "no-cors",
+      keepalive: true
+    }).catch(() => { })
+
+    // B：過渡期仍使用，不擋跳轉，但失敗要留紀錄
+    fetch("https://service-sys.lixin.com.tw/reserve/" + (info.caseid_j || info.caseid), {
       method: "POST",
-      body: presend,
-    }).then((response) => {
-      if (response.status === 200) {
-        window.location.href = "formThanks"
-      }
-      sending.value = false
+      body: presendB,
+      keepalive: true
+    }).catch((e) => console.warn("B 系統送出失敗", e))
+
+    // A：主要系統，等它成功才跳轉
+    const resA = await fetch("https://leads.lixin.com.tw/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(presendA),
+      keepalive: true
     })
 
-    // toast.success(`表單已送出，感謝您的填寫`)
+    if (!resA.ok) throw new Error("A not ok")
+
+    window.location.href = "formThanks"
+  } catch (err) {
+    console.error("A 系統送出失敗:", err)
+    toast.error("送出失敗，請重新勾選「我不是機器人」後再試一次")
+    // reCAPTCHA token 只能用一次，失敗要重置
+    formData.r_verify = false
+    recaptchaRef.value?.reset?.()
+    sending.value = false
+    submitted.value = false
   }
 }
-
-
 </script>
