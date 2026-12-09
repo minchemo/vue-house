@@ -29,8 +29,7 @@
         <img src="@/section/form/dblogo.svg" alt="得邦廣告" srcset="">
     </div> -->
     <div class="footer flex items-center justify-center w-full h-[40px] bg-[#302626]">
-        <a href="https://www.lixin.com.tw/" target="_blank"><img class="hover:opacity-50"
-                src="//h35.banner.tw/img//footerLogo.gif" alt="立炘數位" srcset=""></a>
+        <a href="https://www.lixin.com.tw/" target="_blank"><img class="hover:opacity-50" width="79" height="15" src="https://h35.banner.tw/img/footerlogo.svg" alt="Lixin" srcset=""></a>
         <a href="https://www.h35.tw/admin/test/login" target="_blank" class="text-white text-xs">網頁製作</a>
     </div>
 </template>
@@ -114,4 +113,4 @@ $house-c2:#000;
 import info from "@/info"
 
 
-</script>
+</script>

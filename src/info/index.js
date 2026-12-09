@@ -32,6 +32,24 @@ export default {
        // subTitle: "若想了解更多資訊，歡迎填寫表單或來電洽詢，將由專人為您服務，謝謝！",
        // subTitle_mo: "若想了解更多資訊，歡迎填寫表單或來電洽詢<br>將由專人為您服務，謝謝！",
     },
+    // 控制表單欄位（本案表單只有姓名、手機、留言）
+    formConfig: {
+        gender: {
+            enabled: false,
+            required: false
+        }
+    },
+    selectFields: {},
+    locationConfig: {
+        city: {
+            enabled: false,
+            required: false
+        },
+        area: {
+            enabled: false,
+            required: false
+        }
+    },
     // 底下2個 沒項目就會隱藏
     // ctime: ["上午","下午","晚上","皆可"],//連絡時段
     // use_type: ["自住","投資","二代置產","換屋"],//購屋用途
@@ -100,4 +118,4 @@ export default {
         },
     */
     ],
-}
+}
