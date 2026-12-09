@@ -1,0 +1,29 @@
+<!--
+src: 'https://wsys.smilehouse.tw',
+title: '微笑寓所｜一橋進北市水岸公園宅即刻入住｜官網',
+description: '微笑寓所：水岸景觀公園宅；微笑寓所 26~44坪 成家屋主+收租房東 一步成真 ；接待中心：新北市三重區吉祥街61號；預約專線：02-28559933',
+keyword: '微笑寓所,三重區成屋,三重區挑高3米5,三重區買房投資,三重區景觀宅',
+-->
+
+<!-- 基本 SEO 設定 -->
+<title>微笑寓所｜一橋進北市水岸公園宅即刻入住｜官網</title>
+<meta name="description" content="微笑寓所：水岸景觀公園宅；微笑寓所 26~44坪 成家屋主+收租房東 一步成真 ；接待中心：新北市三重區吉祥街61號；預約專線：02-28559933">
+<meta name="keywords" content="微笑寓所,三重區成屋,三重區挑高3米5,三重區買房投資,三重區景觀宅">
+<link rel="canonical" href="https://wsys.smilehouse.tw">
+
+<!-- Open Graph (社群分享 / LINE / Facebook) -->
+<meta property="og:locale" content="zh_TW">
+<meta property="og:type" content="website">
+<meta property="og:title" content="微笑寓所｜一橋進北市水岸公園宅即刻入住｜官網">
+<meta property="og:description" content="微笑寓所：水岸景觀公園宅；微笑寓所 26~44坪 成家屋主+收租房東 一步成真 ；接待中心：新北市三重區吉祥街61號；預約專線：02-28559933">
+<meta property="og:site_name" content="微笑寓所｜一橋進北市水岸公園宅即刻入住｜官網">
+<meta property="og:url" content="https://wsys.smilehouse.tw">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="微笑寓所｜一橋進北市水岸公園宅即刻入住｜官網">
+<meta name="twitter:description" content="微笑寓所：水岸景觀公園宅；微笑寓所 26~44坪 成家屋主+收租房東 一步成真 ；接待中心：新北市三重區吉祥街61號；預約專線：02-28559933">
+
+<!-- 結構化資料 / Schema.org -->
+<meta itemprop="name" content="微笑寓所｜一橋進北市水岸公園宅即刻入住｜官網">
+<meta itemprop="description" content="微笑寓所：水岸景觀公園宅；微笑寓所 26~44坪 成家屋主+收租房東 一步成真 ；接待中心：新北市三重區吉祥街61號；預約專線：02-28559933">
