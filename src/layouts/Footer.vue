@@ -1,6 +1,6 @@
 <template>
   <div class="footer">
-     <a href="https://www.lixin.com.tw/" target="_blank"><img src="../assets/img/footerLogo.gif" alt="立炘數位" /></a>
+     <a href="https://www.lixin.com.tw/" target="_blank"><img width="79" height="15" src="https://h35.banner.tw/img/footerlogo.svg" alt="Lixin" /></a>
      <a href="https://www.h65.tw/admin/test/login.php" target="_blank">網頁製作</a>
   </div>
 </template>
@@ -16,7 +16,8 @@
   position: relative;
 
   img {
-    height:14px;
+    width: 79px;
+    height: 15px;
   }
   a {
     margin:0 .8em;

@@ -1,0 +1,29 @@
+<!--
+src: 'https://the-taurus.tw',
+title: 'The Taurus金牛座｜冷泉溫泉度假會館｜官網',
+description: 'The Taurus 金牛座：全台唯一冷泉溫泉度假會館，親子星級度假設施；接待中心：宜蘭縣蘇澳鎮海山西路＆馬賽路口；電話:03-9908811',
+keyword: '金牛座,宜蘭買房,宜蘭縣建案,宜蘭建案推薦,度假會館',
+-->
+
+<!-- 基本 SEO 設定 -->
+<title>The Taurus金牛座｜冷泉溫泉度假會館｜官網</title>
+<meta name="description" content="The Taurus 金牛座：全台唯一冷泉溫泉度假會館，親子星級度假設施；接待中心：宜蘭縣蘇澳鎮海山西路＆馬賽路口；電話:03-9908811">
+<meta name="keywords" content="金牛座,宜蘭買房,宜蘭縣建案,宜蘭建案推薦,度假會館">
+<link rel="canonical" href="https://the-taurus.tw">
+
+<!-- Open Graph (社群分享 / LINE / Facebook) -->
+<meta property="og:locale" content="zh_TW">
+<meta property="og:type" content="website">
+<meta property="og:title" content="The Taurus金牛座｜冷泉溫泉度假會館｜官網">
+<meta property="og:description" content="The Taurus 金牛座：全台唯一冷泉溫泉度假會館，親子星級度假設施；接待中心：宜蘭縣蘇澳鎮海山西路＆馬賽路口；電話:03-9908811">
+<meta property="og:site_name" content="The Taurus金牛座｜冷泉溫泉度假會館｜官網">
+<meta property="og:url" content="https://the-taurus.tw">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Taurus金牛座｜冷泉溫泉度假會館｜官網">
+<meta name="twitter:description" content="The Taurus 金牛座：全台唯一冷泉溫泉度假會館，親子星級度假設施；接待中心：宜蘭縣蘇澳鎮海山西路＆馬賽路口；電話:03-9908811">
+
+<!-- 結構化資料 / Schema.org -->
+<meta itemprop="name" content="The Taurus金牛座｜冷泉溫泉度假會館｜官網">
+<meta itemprop="description" content="The Taurus 金牛座：全台唯一冷泉溫泉度假會館，親子星級度假設施；接待中心：宜蘭縣蘇澳鎮海山西路＆馬賽路口；電話:03-9908811">

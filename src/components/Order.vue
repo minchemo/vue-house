@@ -118,15 +118,19 @@
         </div>
         <div style="margin: 0 auto; z-index: 2" v-if="!isMobile">
           <vue-recaptcha
+            ref="recaptcha"
             :sitekey="info.recaptcha_site_key_v2"
-            @verify="isVerify = true"
+            @verify="onRecaptchaVerify"
+            @expired="onRecaptchaExpired"
             :loadRecaptchaScript="true"
           ></vue-recaptcha>
         </div>
         <div style="margin: 0 auto; z-index: 2" v-if="isMobile">
           <vue-recaptcha
+            ref="recaptcha"
             :sitekey="info.recaptcha_site_key_v2"
-            @verify="isVerify = true"
+            @verify="onRecaptchaVerify"
+            @expired="onRecaptchaExpired"
             :loadRecaptchaScript="true"
           ></vue-recaptcha>
         </div>
@@ -188,6 +192,7 @@ export default {
       checked: false,
       isSubmit: false,
       isVerify: false, // google 機器人驗證
+      recaptchaToken: "", // A 系統需要 reCAPTCHA token
       policyVisible: false,
       showValidateDialog: false,
     };
@@ -236,84 +241,127 @@ export default {
       });
     },
 
+    onRecaptchaVerify(token) {
+      this.recaptchaToken = token;
+      this.isVerify = true;
+    },
+    onRecaptchaExpired() {
+      this.recaptchaToken = "";
+      this.isVerify = false;
+    },
+    resetRecaptcha() {
+      this.onRecaptchaExpired();
+      const rc = this.$refs.recaptcha;
+      if (rc && rc.reset) rc.reset();
+    },
+
+    // ====================================================
+    // 新發信系統：A（主要，成功才跳轉）+ B（過渡期）+ C（GAS 備份）
+    // ====================================================
     submit() {
       if (this.isSubmit) return;
-      if (!this.isVerify) return;
+      if (!this.isVerify || !this.recaptchaToken) return;
       if (!this.checked) return;
+      if (!this.form.name || !this.form.phone) {
+        this.alertValidate();
+        return;
+      }
+      if (!/^(09)[0-9]{8}$/.test(this.form.phone)) {
+        this.alertPhoneValidate();
+        return;
+      }
       this.isSubmit = true;
-      if (
-        !this.form.name ||
-        !this.form.phone
-        // ||
-        // !this.form.time_start ||
-        // !this.form.time_end
-        // ||
-        // !this.form.email ||
-      ) {
-        this.alertValidate('「姓名、手機」是必填欄位')
-        this.isSubmit = false;
-        return;
-      }
-      if (this.form.phone.length != 10) {
-        this.alertValidate('手機號碼請填10碼')
-        this.isSubmit = false;
-        return;
-      }
+
       const urlParams = new URLSearchParams(window.location.search);
-      const utmSource = urlParams.get("utm_source");
-      const utmMedium = urlParams.get("utm_medium");
-      const utmContent = urlParams.get("utm_content");
-      const utmCampaign = urlParams.get("utm_campaign");
-      const formData = new FormData();
-      formData.append("name", this.form.name);
-      formData.append("phone", this.form.phone);
-      formData.append("email", this.form.email);
-      formData.append("msg", this.form.msg);
-      formData.append("room", this.form.room);
-      formData.append("message", this.form.msg);//case_code 新系統必要
-      formData.append("case_code", "58dcb63a-0843-47a6-996b-bfa8f8751a74");//case_code 新系統必要
-      // formData.append('time_start', this.form.time_start)
-      // formData.append('time_end', this.form.time_end)
-      formData.append("city", this.form.city);
-      formData.append("area", this.form.area);
-      formData.append("utm_source", utmSource);
-      formData.append("utm_medium", utmMedium);
-      formData.append("utm_content", utmContent);
-      formData.append("utm_campaign", utmCampaign);
-      const time = new Date();
-      const year = time.getFullYear();
-      const month = time.getMonth() + 1;
-      const day = time.getDate();
-      const hour = time.getHours();
-      const min = time.getMinutes();
-      const sec = time.getSeconds();
-      const date = `${year}-${month}-${day} ${hour}:${min}:${sec}`;
+      const utm = {
+        utm_source: urlParams.get("utm_source") || "null",
+        utm_medium: urlParams.get("utm_medium") || "null",
+        utm_content: urlParams.get("utm_content") || "null",
+        utm_campaign: urlParams.get("utm_campaign") || "null",
+      };
+      // 留言：沒填時一律送「無留言」（B 系統留言空白會被擋）
+      const msgText = (this.form.msg || "").trim() || "無留言";
+
+      // ---------- A 系統 (leads.lixin) ----------
+      const formA = {
+        name: this.form.name,
+        phone: this.form.phone,
+        email: this.form.email,
+        city: this.form.city,
+      };
+      if (this.form.area) formA.area = this.form.area;
+      formA.note = msgText;
+      Object.assign(formA, utm);
+      const presendA = {
+        caseId: info.caseid,
+        form: formA,
+        validation: {
+          siteKey: info.recaptcha_site_key_v2,
+          recaptchaToken: this.recaptchaToken,
+        },
+      };
+
+      // ---------- B 系統 (service-sys) ----------
+      const presendB = new FormData();
+      presendB.append("name", this.form.name);
+      presendB.append("phone", this.form.phone);
+      if (this.form.email) presendB.append("email", this.form.email);
+      if (this.form.city) presendB.append("city", this.form.city);
+      if (this.form.area) presendB.append("area", this.form.area);
+      presendB.append("message", msgText);
+      presendB.append("msg", msgText);
+      Object.keys(utm).forEach((k) => presendB.append(k, utm[k]));
+      presendB.append("case_code", info.case_code || info.caseid);
+
+      // ---------- C 系統 (GAS 備份) ----------
+      const t = new Date(Date.now() + 8 * 60 * 60 * 1000); // 固定台灣時間
+      const pad = (n) => String(n).padStart(2, "0");
+      const date = `${t.getUTCFullYear()}-${pad(t.getUTCMonth() + 1)}-${pad(t.getUTCDate())} ${pad(t.getUTCHours())}:${pad(t.getUTCMinutes())}:${pad(t.getUTCSeconds())}`;
+      const scriptParams = new URLSearchParams();
+      scriptParams.append("name", this.form.name);
+      scriptParams.append("phone", this.form.phone);
+      scriptParams.append("email", this.form.email || "");
+      scriptParams.append("cityarea", `${this.form.city || ""}${this.form.area || ""}`);
+      scriptParams.append("msg", msgText);
+      Object.keys(utm).forEach((k) => scriptParams.append(k, utm[k]));
+      scriptParams.append("date", date);
+      scriptParams.append("campaign_name", info.caseName || "");
+
+      // C：備份，不等待
       fetch(
-        `https://script.google.com/macros/s/AKfycbyQKCOhxPqCrLXWdxsAaAH06Zwz_p6mZ5swK80USQ/exec?name=${this.form.name}&phone=${this.form.phone}&email=${this.form.email}&cityarea=${this.form.city}${this.form.area}&msg=${this.form.msg}&utm_source=${utmSource}&utm_medium=${utmMedium}&utm_content=${utmContent}&utm_campaign=${utmCampaign}&date=${date}&campaign_name=${info.caseName}
-      `,
-        {
-          method: "GET",
-        }
-      );//caseid 在index.js裡設定
-      fetch("https://service-sys.lixin.com.tw/reserve/58dcb63a-0843-47a6-996b-bfa8f8751a74", {
+        `https://script.google.com/macros/s/AKfycbyQKCOhxPqCrLXWdxsAaAH06Zwz_p6mZ5swK80USQ/exec?${scriptParams.toString()}`,
+        { method: "GET", mode: "no-cors", keepalive: true }
+      ).catch(() => {});
+
+      // B：過渡期仍使用，不擋跳轉
+      fetch("https://service-sys.lixin.com.tw/reserve/" + info.caseid, {
         method: "POST",
-        body: formData,
+        body: presendB,
+        keepalive: true,
+      }).catch((e) => console.warn("B 系統送出失敗", e));
+
+      // A：主要系統，成功才跳轉
+      fetch("https://leads.lixin.com.tw/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(presendA),
+        keepalive: true,
       })
-      .then((response) => {
-        if (response.status === 200) {
+        .then((resA) => {
+          if (!resA.ok) throw new Error("A not ok");
           window.location.href = "formThanks";
-        } else {
-          return response.json().then(err => {
-            console.error("後端錯誤訊息：", err.message || "提交失敗");
+        })
+        .catch((err) => {
+          console.error("A 系統送出失敗:", err);
+          const h = this.$createElement;
+          this.$notify({
+            title: "送出失敗",
+            message: h("i", { style: "color: #82191d" }, "請重新勾選「我不是機器人」後再試一次"),
           });
-        }
-      })
-      .catch((error) => {
-        console.error("傳送失敗：", error.message || "無法連線或伺服器錯誤");
-      })
-      .finally(() => {
-        this.sending = false; // 提交結束後設為 false
-      });
+          // reCAPTCHA token 只能用一次，失敗要重置
+          this.resetRecaptcha();
+          this.isSubmit = false;
+        });
     },
   },
 };

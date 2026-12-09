@@ -1,4 +1,5 @@
 export default {
+  caseid: "58dcb63a-0843-47a6-996b-bfa8f8751a74", // A / B 共用
   address: "宜蘭縣蘇澳鎮海山西路/馬賽路交岔口（蠟筆城堡旁）",
   googleSrc:
     "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d906.8003369365716!2d121.82645282926926!3d24.616744318228204!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjTCsDM3JzAwLjMiTiAxMjHCsDQ5JzM3LjIiRQ!5e0!3m2!1szh-TW!2stw!4v1628334070649!5m2!1szh-TW!2stw",

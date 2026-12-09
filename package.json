@@ -5,6 +5,7 @@
     "scripts": {
         "serve": "vue-cli-service serve",
         "build": "vue-cli-service build",
+        "output": "vue-cli-service build && node head.js",
         "lint": "vue-cli-service lint",
         "report": "vue-cli-service build --report"
     },
