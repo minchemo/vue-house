@@ -31,12 +31,21 @@ export default {
     // 底下2個 沒項目就會隱藏
     // 控制固定板的新欄位
     // room_type: ["兩房","三房"],
+    // 控制表單欄位
+    //性別
+    formConfig: {
+        gender: {
+            enabled: false,    // ✅ 控制顯示 / 隱藏
+            required: false    // ✅ 是否必填（通常不會必填）
+        }
+    },
     selectFields: {
         room_type: {
             title: "需求房型",
+            type: "select",
             hold: "請選擇房型",
             option: ["3房(33-41坪)", "4房(51-53坪)"],
-            bypass: true,
+            required: true,
         },
         //budget: {
         //  title: "購屋預算",
@@ -51,6 +60,17 @@ export default {
           option: ["自住", "投資", "租賃"]
       },
         */
+    },
+    //縣市地區（本案原本就是必填）
+    locationConfig: {
+        city: {
+            enabled: true,
+            required: true
+        },
+        area: {
+            enabled: true,     // ⚠️ 不能單獨 true
+            required: true
+        }
     },
 
     navList: [
@@ -108,4 +128,4 @@ export default {
             type: 'btn'
         },
     ],
-}
+}
