@@ -747,6 +747,24 @@ const send = async () => {
       keepalive: true
     }).catch(() => { })
 
+    // 本案：客戶「新合達 CPD」API（原本寫在 contact-form.php，改由前端送出，不擋跳轉）
+    if (info.ctwApi) {
+      fetch("https://ctw-api-a6cef6dffcbuh8am.japaneast-01.azurewebsites.net/api/PhonePreOrder/ShareSaveData", {
+        method: "POST",
+        headers: { accept: "text/plain", "Content-Type": "application/json" },
+        body: JSON.stringify({
+          cCustomerName: formData.name,      // 客戶名稱
+          cMobile: formData.phone,           // 連絡電話
+          cAddress1: formData.city || "",    // 縣市
+          cAddress2: formData.area || "",    // 鄉鎮
+          cRemark: formData.msg || "",         // 備註
+          cEmail: formData.email || "",      // 電子信箱
+          cBuildCaseName: info.caseName // 建案管理的建案名稱（= caseName）
+        }),
+        keepalive: true
+      }).catch((e) => console.warn("新合達 CPD API 送出失敗", e))
+    }
+
     // B：過渡期仍使用，不擋跳轉，但失敗要留紀錄
     fetch("https://service-sys.lixin.com.tw/reserve/" + (info.caseid_j || info.caseid), {
       method: "POST",

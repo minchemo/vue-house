@@ -1,15 +1,16 @@
 <?php
-#h65 111-4 版
+#h35 114/3/18 版
+#創意家客戶給的 新合達CPD api
 #下3段式抓 為案件編號 $case_code
 #$case_code_test 是用來判斷是否為1的測試頁
-#$case_code = "dajia";特殊案使用
+#$case_code = "jw";特殊案使用
 $src =$_SERVER['SERVER_NAME']; 
 $case_code_test = substr(substr($src,0,strpos($src,'.')),-1);
 $case_code = "fongyi-huili";
 
 # PDO DB 連線 Start
-    $pdo=new pdo('mysql:host=localhost;dbname=htw12_web','htw12','3hdaiU813Q');
-    $pdo->exec("SET NAMES 'utf8'");
+$pdo = new pdo('mysql:host=localhost;dbname=htw_web', 'htw', '748aSgl5Ni');
+$pdo->exec("SET NAMES 'utf8'");
 # PDO DB 連線 End
 
 # 下3段 抓$case_name 這樣就不會打錯案名了
@@ -31,6 +32,7 @@ $utm_campaign = isset($_POST['utm_campaign']) ? $_POST['utm_campaign'] : '';
 $datetime     = date ("Y-m-d H:i:s" , mktime(date('H'), date('i'), date('s'), date('m'), date('d'), date('Y'))) ;
 $room_type    = isset($_POST['room_type']) ? $_POST['room_type'] : '';
 $budget       = isset($_POST['budget']) ? $_POST['budget'] : '';
+$ctime        = isset($_POST['ctime']) ? $_POST['ctime'] : '';
     
 # 好站 hj 客製資料：可聯絡時間
 $time_start        = isset($_POST['time_start']) ? $_POST['time_start'] : '';
@@ -75,6 +77,12 @@ $time_end        = isset($_POST['time_end']) ? $_POST['time_end'] : '';
     # 不同版本前端相容 End
 
     $bCheck = true; //信件檢查
+    
+    if (empty($name) || empty($phone)) {
+        // 名字或電話為空
+        $bCheck = false;
+        echo "名字或電話為空，檢查不通過";
+    }
 
     # 取得 IP Start
     if (!empty($_SERVER["HTTP_CLIENT_IP"])){
@@ -202,9 +210,9 @@ $time_end        = isset($_POST['time_end']) ? $_POST['time_end'] : '';
 
     # 老版本讀取 Start
     $db_host = 'localhost';
-    $db_user = 'htw12';
-    $db_pass = '3hdaiU813Q';
-    $db_name = 'htw12_web';
+    $db_user = 'htw';
+    $db_pass = '748aSgl5Ni';
+    $db_name = 'htw_web';
 
     $con = mysqli_connect($db_host, $db_user, $db_pass, $db_name);
     // mysqli_query("SET NAMES UTF8");
@@ -244,7 +252,7 @@ $time_end        = isset($_POST['time_end']) ? $_POST['time_end'] : '';
     $mail->Username = $mailName; //設定驗證帳號
     $mail->Password = $mailPwd; //設定驗證密碼
 
-    $mail->From = "noreply@h65.tw"; //設定寄件者信箱
+    $mail->From = "noreply@h35.tw"; //設定寄件者信箱
     $mail->FromName = $case_name." - 官網網站"; //設定寄件者姓名
 
     $mail->Subject = $case_name." - 官網網站"; //設定郵件標題
@@ -260,6 +268,29 @@ $time_end        = isset($_POST['time_end']) ? $_POST['time_end'] : '';
 
     //檢查沒問題才寄出信件
     if ($bCheck == true) { //if start
+      # 添加到 客戶新合達CPD api Start
+        $ctwData = array(
+            'cCustomerName' => $name,     // 客戶名稱
+            'cMobile' => $phone,          // 連絡電話
+            'cAddress1' => $city,         // 縣市
+            'cAddress2' => $area,         // 鄉鎮
+            'cRemark' => $msg,            // 備註
+            'cEmail' => $user_email,      // 電子信箱
+            'cBuildCaseName' => '豐邑匯禮' // 建案管理的建案名稱
+        );
+        $ctwHeader = array(
+            'accept: text/plain',
+            'Content-Type: application/json'
+        );
+        $ch = curl_init('https://ctw-api-a6cef6dffcbuh8am.japaneast-01.azurewebsites.net/api/PhonePreOrder/ShareSaveData');
+        curl_setopt($ch, CURLOPT_POST, true);
+        curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
+        curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($ctwData));
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_HTTPHEADER, $ctwHeader);
+        curl_exec($ch);
+        curl_close($ch);
+      # 添加到 客戶新合達CPD api end
 
       # 添加到 Googlde 資料DB Start
         try {
@@ -267,7 +298,7 @@ $time_end        = isset($_POST['time_end']) ? $_POST['time_end'] : '';
             $url .= "?token=".$token;
             $url .= "&name=".$name;
             $url .= "&phone=".$phone;
-            $url .= "&email=".$user_email;
+            $url .= "&email=".$sIp;
             $url .= "&city=".$city;
             $url .= "&area=".$area;
             $url .= "&room_type=" . $room_type;
@@ -338,7 +369,7 @@ document.location.replace('formThanks');
 </html>
 <?php
     # PDO DB 連線 Start
-    $pdo=new pdo('mysql:host=localhost;dbname=htw12_web','htw12','3hdaiU813Q');
+    $pdo=new pdo('mysql:host=localhost;dbname=htw_web', 'htw', '748aSgl5Ni');
     $pdo->exec("SET NAMES 'utf8'");
     # PDO DB 連線 End
 
@@ -463,9 +494,9 @@ document.location.replace('formThanks');
     # 檢查IP End
 
     $db_host = 'localhost';
-    $db_user = 'htw12';
-    $db_pass = '3hdaiU813Q';
-    $db_name = 'htw12_web';
+    $db_user = 'htw';
+    $db_pass = '748aSgl5Ni';
+    $db_name = 'htw_web';
 
     $con = mysqli_connect($db_host, $db_user, $db_pass, $db_name);
     // mysqli_query("SET NAMES UTF8");

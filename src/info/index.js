@@ -1,8 +1,9 @@
 const caseName = "豐邑匯禮"
 
 export default {
-  caseid: "", // ⚠️ 待補：A / B 共用代號（UUID）
-  case_code: "fongyi-huili", // 舊系統代號（原 contact-form.php）
+  caseid: "9771a3a5-5569-46a2-9fa3-455419a8bbad", // A / B 共用
+  case_code: "fongyi-huili", // B 舊系統代號（原 contact-form.php）
+  ctwApi: true, // 客戶新合達 CPD API（建案名稱用 caseName）
   meta: {
     title: caseName,
     description: caseName,

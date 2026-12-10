@@ -1,5 +1,29 @@
 <!--
-這個檔案請去
-https://xcatx7.github.io/tool/tools/html-meta2/
-產生
--->
+src: 'https://fongyi-huili.tw',
+title: '豐邑匯禮｜七期文心森林.捷運南屯站46/51坪',
+description: '豐邑匯禮：大墩四街雙捷運文心森林x南屯站，住七期精華，享市中心機能，46/51坪。接待會館：台中市西屯區市政路10號，電話：04-22580988',
+keyword: '豐邑匯禮,台中豐邑,台中捷運宅,七期新建案,南屯新建案',
+-->
+
+<!-- 基本 SEO 設定 -->
+<title>豐邑匯禮｜七期文心森林.捷運南屯站46/51坪</title>
+<meta name="description" content="豐邑匯禮：大墩四街雙捷運文心森林x南屯站，住七期精華，享市中心機能，46/51坪。接待會館：台中市西屯區市政路10號，電話：04-22580988">
+<meta name="keywords" content="豐邑匯禮,台中豐邑,台中捷運宅,七期新建案,南屯新建案">
+<link rel="canonical" href="https://fongyi-huili.tw">
+
+<!-- Open Graph (社群分享 / LINE / Facebook) -->
+<meta property="og:locale" content="zh_TW">
+<meta property="og:type" content="website">
+<meta property="og:title" content="豐邑匯禮｜七期文心森林.捷運南屯站46/51坪">
+<meta property="og:description" content="豐邑匯禮：大墩四街雙捷運文心森林x南屯站，住七期精華，享市中心機能，46/51坪。接待會館：台中市西屯區市政路10號，電話：04-22580988">
+<meta property="og:site_name" content="豐邑匯禮｜七期文心森林.捷運南屯站46/51坪">
+<meta property="og:url" content="https://fongyi-huili.tw">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="豐邑匯禮｜七期文心森林.捷運南屯站46/51坪">
+<meta name="twitter:description" content="豐邑匯禮：大墩四街雙捷運文心森林x南屯站，住七期精華，享市中心機能，46/51坪。接待會館：台中市西屯區市政路10號，電話：04-22580988">
+
+<!-- 結構化資料 / Schema.org -->
+<meta itemprop="name" content="豐邑匯禮｜七期文心森林.捷運南屯站46/51坪">
+<meta itemprop="description" content="豐邑匯禮：大墩四街雙捷運文心森林x南屯站，住七期精華，享市中心機能，46/51坪。接待會館：台中市西屯區市政路10號，電話：04-22580988">
