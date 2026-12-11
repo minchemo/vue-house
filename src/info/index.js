@@ -10,7 +10,7 @@ export default {
     phone: "06-2008822",
   fbLink: "https://www.facebook.com/61596533107336",
   fbMessage: "https://m.me/61596533107336",
- // line: "https://lin.ee/qakWswp",
+  line: "https://liff.line.me/2003087021-JW0EjRy6/page/s/c2lkPTY4MyZ1cmxfaWQ9MTA1Ng%3D%3D",
   caseName: caseName,
   houseInfos: [
     /*

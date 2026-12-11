@@ -40,5 +40,8 @@
     "vite": "^2.9.9",
     "vite-plugin-imagemin": "^0.6.1",
     "webpack-cli": "^4.10.0"
+  },
+  "volta": {
+    "node": "22.24.0"
   }
 }
