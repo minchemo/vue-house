@@ -1,0 +1,29 @@
+<!--
+src: 'https://fyj-the-affluence.tw/',
+title: '富裕臻實業 The affluence｜官網',
+description: '富裕臻廣告代銷：專注台南、高雄市場，專業行銷全台建築廣告。聯絡地址：台南市安平區平通路71號3樓。電話：06-2690111',
+keyword: '台南代銷,高雄代銷,房地產行銷,房地產廣告,代銷建案廠商',
+-->
+
+<!-- 基本 SEO 設定 -->
+<title>富裕臻實業 The affluence｜官網</title>
+<meta name="description" content="富裕臻廣告代銷：專注台南、高雄市場，專業行銷全台建築廣告。聯絡地址：台南市安平區平通路71號3樓。電話：06-2690111">
+<meta name="keywords" content="台南代銷,高雄代銷,房地產行銷,房地產廣告,代銷建案廠商">
+<link rel="canonical" href="https://fyj-the-affluence.tw/">
+
+<!-- Open Graph (社群分享 / LINE / Facebook) -->
+<meta property="og:locale" content="zh_TW">
+<meta property="og:type" content="website">
+<meta property="og:title" content="富裕臻實業 The affluence｜官網">
+<meta property="og:description" content="富裕臻廣告代銷：專注台南、高雄市場，專業行銷全台建築廣告。聯絡地址：台南市安平區平通路71號3樓。電話：06-2690111">
+<meta property="og:site_name" content="富裕臻實業 The affluence｜官網">
+<meta property="og:url" content="https://fyj-the-affluence.tw/">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="富裕臻實業 The affluence｜官網">
+<meta name="twitter:description" content="富裕臻廣告代銷：專注台南、高雄市場，專業行銷全台建築廣告。聯絡地址：台南市安平區平通路71號3樓。電話：06-2690111">
+
+<!-- 結構化資料 / Schema.org -->
+<meta itemprop="name" content="富裕臻實業 The affluence｜官網">
+<meta itemprop="description" content="富裕臻廣告代銷：專注台南、高雄市場，專業行銷全台建築廣告。聯絡地址：台南市安平區平通路71號3樓。電話：06-2690111">

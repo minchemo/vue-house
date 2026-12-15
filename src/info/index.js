@@ -31,6 +31,27 @@ export default {
     // 底下2個 沒項目就會隱藏
     // room_type: ["四房","其他"],
     // budget: ["3000-3500萬","3600-4200萬"],
+    // 控制表單欄位（新系統格式）
+    //性別
+    formConfig: {
+        gender: {
+            enabled: false, // 原本沒有性別欄位
+            required: false
+        }
+    },
+    //各種欄位（原本沒有下拉選單）
+    selectFields: {},
+    //縣市地區
+    locationConfig: {
+        city: {
+            enabled: true,
+            required: false
+        },
+        area: {
+            enabled: true,
+            required: false
+        }
+    },
     navList: [
         /*
         {
