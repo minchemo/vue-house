@@ -583,6 +583,9 @@ const send = async () => {
   // ====================================================
   // 📦 1. A 系統資料組裝 (leads.lixin - 主要系統)
   // ====================================================
+  // 留言：沒填時一律送「無留言」（B 系統留言空白會被擋）
+  const msgText = (formData.msg || "").trim() || "無留言"
+
   const presendA = {
     caseId: info.caseid,
     form: {},
@@ -597,7 +600,7 @@ const send = async () => {
     if (k === "area" && !v) continue
     presendA.form[k] = v
   }
-  presendA.form.note = formData.msg
+  presendA.form.note = msgText
   delete presendA.form.msg
   Object.assign(presendA.form, utm)
 
@@ -606,7 +609,6 @@ const send = async () => {
   // ====================================================
   const presendB = new FormData()
 
-  // 基本標準欄位
   presendB.append("name", formData.name || "")
   presendB.append("phone", formData.phone || "")
   if (formData.email) presendB.append("email", formData.email)
@@ -639,20 +641,16 @@ const send = async () => {
     }
   }
 
-  // 留言組裝 (雙重傳遞 message 與 msg)
-  if (formData.msg) {
-    if (extraFieldsForBMessage.length > 0) {
-      extraFieldsForBMessage.push(`留言：${formData.msg}`)
-    } else {
-      extraFieldsForBMessage.push(formData.msg)
-    }
+  if (extraFieldsForBMessage.length > 0) {
+    extraFieldsForBMessage.push(`留言：${msgText}`)
+  } else {
+    extraFieldsForBMessage.push(msgText)
   }
 
   const combinedBMessage = extraFieldsForBMessage.join(" / ")
   presendB.append("message", combinedBMessage)
   presendB.append("msg", combinedBMessage)
 
-  // UTM 與案件號
   Object.entries(utm).forEach(([k, v]) => presendB.append(k, v))
   presendB.append(
     "case_code",
@@ -672,12 +670,10 @@ const send = async () => {
     }
   }
 
-  if (formData.msg) {
-    if (dynamicMsgParts.length > 0) {
-      dynamicMsgParts.push(`留言：${formData.msg}`)
-    } else {
-      dynamicMsgParts.push(formData.msg)
-    }
+  if (dynamicMsgParts.length > 0) {
+    dynamicMsgParts.push(`留言：${msgText}`)
+  } else {
+    dynamicMsgParts.push(msgText)
   }
 
   const combinedCMsg = dynamicMsgParts.join(" / ")
@@ -688,49 +684,50 @@ const send = async () => {
   scriptParams.append("email", formData.email || "")
   scriptParams.append("cityarea", `${formData.city || ""}${formData.area || ""}`)
   scriptParams.append("msg", combinedCMsg)
-  scriptParams.append("utm_source", utmSource)
-  scriptParams.append("utm_medium", utmMedium)
-  scriptParams.append("utm_content", utmContent)
-  scriptParams.append("utm_campaign", utmCampaign)
-  scriptParams.append("date", new Date().toISOString())
+  Object.entries(utm).forEach(([k, v]) => scriptParams.append(k, v))
+  // 日期固定台灣時間 (UTC+8)，格式 YYYY-MM-DD HH:mm:ss
+  const t = new Date(Date.now() + 8 * 60 * 60 * 1000)
+  const pad = (n) => String(n).padStart(2, "0")
+  const date = `${t.getUTCFullYear()}-${pad(t.getUTCMonth() + 1)}-${pad(t.getUTCDate())} ${pad(t.getUTCHours())}:${pad(t.getUTCMinutes())}:${pad(t.getUTCSeconds())}`
+  scriptParams.append("date", date)
   scriptParams.append("campaign_name", info.caseName || "")
 
   const scriptUrl = `https://script.google.com/macros/s/AKfycbyQKCOhxPqCrLXWdxsAaAH06Zwz_p6mZ5swK80USQ/exec?${scriptParams.toString()}`
 
   // ====================================================
-  // 🚀 發送流程：ABC 
+  // 🚀 發送流程：ABC
   // ====================================================
   try {
-  // C：備份，不等待
-  fetch(scriptUrl, {
-    method: "GET",
-    mode: "no-cors",
-    keepalive: true
-  }).catch(() => {})
+    // C：備份，不等待
+    fetch(scriptUrl, {
+      method: "GET",
+      mode: "no-cors",
+      keepalive: true
+    }).catch(() => { })
 
-  // B：過渡期仍使用，不擋跳轉，但失敗要留紀錄
-  fetch("https://service-sys.lixin.com.tw/reserve/" + (info.caseid_j || info.caseid), {
-    method: "POST",
-    body: presendB,
-    keepalive: true
-  }).catch((e) => console.warn("B 系統送出失敗", e))
+    // B：過渡期仍使用，不擋跳轉，但失敗要留紀錄
+    fetch("https://service-sys.lixin.com.tw/reserve/" + (info.caseid_j || info.caseid), {
+      method: "POST",
+      body: presendB,
+      keepalive: true
+    }).catch((e) => console.warn("B 系統送出失敗", e))
 
-  // A：主要系統，等它成功才跳轉
-  const resA = await fetch("https://leads.lixin.com.tw/submit", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(presendA),
-    keepalive: true
-  })
+    // A：主要系統，等它成功才跳轉
+    const resA = await fetch("https://leads.lixin.com.tw/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(presendA),
+      keepalive: true
+    })
 
-  if (!resA.ok) throw new Error("A not ok")
+    if (!resA.ok) throw new Error("A not ok")
 
-  window.location.href = "formThanks"
-} catch (err) {
-  console.error("A 系統送出失敗:", err)
-  toast.error("送出失敗，請稍後再試")
-  sending.value = false
-  submitted.value = false
-}
+    window.location.href = "formThanks"
+  } catch (err) {
+    console.error("A 系統送出失敗:", err)
+    toast.error("送出失敗，請稍後再試")
+    sending.value = false
+    submitted.value = false
+  }
 }
 </script>

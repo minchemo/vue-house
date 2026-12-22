@@ -1,0 +1,38 @@
+<!--
+src: 'https://next-ziyuan.tw/',
+title: '梓園建設｜梓園NEXT｜南港展覽館站｜步行700米｜19-33坪｜官網',
+description: '梓園建設南港案：收藏，城市軸線上的永恆光芒，Live The Next南港展覽館站，汐止區，耐震標章、智慧建築黃金級標章。',
+keyword: '梓園建設,南港新案,南港買房,南港捷運宅,台北建案',
+image: 'https://next-ziyuan.tw/og.png',
+-->
+
+<!-- 基本 SEO 設定 -->
+<title>梓園建設｜梓園NEXT｜南港展覽館站｜步行700米｜19-33坪｜官網</title>
+<meta name="description" content="梓園建設南港案：收藏，城市軸線上的永恆光芒，Live The Next南港展覽館站，汐止區，耐震標章、智慧建築黃金級標章。">
+<meta name="keywords" content="梓園建設,南港新案,南港買房,南港捷運宅,台北建案">
+<link rel="canonical" href="https://next-ziyuan.tw/">
+
+<!-- Open Graph (社群分享 / LINE / Facebook) -->
+<meta property="og:locale" content="zh_TW">
+<meta property="og:type" content="website">
+<meta property="og:title" content="梓園建設｜梓園NEXT｜南港展覽館站｜步行700米｜19-33坪｜官網">
+<meta property="og:description" content="梓園建設南港案：收藏，城市軸線上的永恆光芒，Live The Next南港展覽館站，汐止區，耐震標章、智慧建築黃金級標章。">
+<meta property="og:site_name" content="梓園建設｜梓園NEXT｜南港展覽館站｜步行700米｜19-33坪｜官網">
+<meta property="og:url" content="https://next-ziyuan.tw/">
+
+<!-- 社群分享圖片 (LINE / FB 預覽圖) -->
+<meta property="og:image" content="https://next-ziyuan.tw/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="梓園建設｜梓園NEXT｜南港展覽館站｜步行700米｜19-33坪｜官網">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="梓園建設｜梓園NEXT｜南港展覽館站｜步行700米｜19-33坪｜官網">
+<meta name="twitter:description" content="梓園建設南港案：收藏，城市軸線上的永恆光芒，Live The Next南港展覽館站，汐止區，耐震標章、智慧建築黃金級標章。">
+<meta name="twitter:image" content="https://next-ziyuan.tw/og.png">
+
+<!-- 結構化資料 / Schema.org -->
+<meta itemprop="name" content="梓園建設｜梓園NEXT｜南港展覽館站｜步行700米｜19-33坪｜官網">
+<meta itemprop="description" content="梓園建設南港案：收藏，城市軸線上的永恆光芒，Live The Next南港展覽館站，汐止區，耐震標章、智慧建築黃金級標章。">
+<meta itemprop="image" content="https://next-ziyuan.tw/og.png">
