@@ -1,6 +1,9 @@
 const caseName = "鳴日之城"
 
 export default {
+    caseid: "", // ⚠️ 待填：新系統 caseid（A/B 共用）
+    // caseid_j: "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx", // A/B 不同時才需要開啟
+    // case_code: "xxx", // 舊案 B 系統需要時才開啟
     meta: {
         title: caseName,
         description: caseName,
