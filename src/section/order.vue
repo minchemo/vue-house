@@ -460,105 +460,149 @@ const onRecaptchaUnVerify = () => {
   formData.r_verify = false
 }
 
-const send = () => {
+const send = async () => {
+  if (sending.value) return;
+
   const urlParams = new URLSearchParams(window.location.search);
-  const utmSource = urlParams.get("utm_source") || "null"; // 确保有有效的来源
-  const utmMedium = urlParams.get("utm_medium") || "null";
-  const utmContent = urlParams.get("utm_content") || "null";
-  const utmCampaign = urlParams.get("utm_campaign") || "null";
-  
-  const pad = (n) => String(n).padStart(2, '0');
-  const time = new Date();
-  const year = time.getFullYear();
-  const month = time.getMonth() + 1;
-  const day = time.getDate();
-  const hour = time.getHours();
-  const min = time.getMinutes();
-  const sec = time.getSeconds();
-  const date = `${year}-${month}-${day} ${hour}:${min}:${sec}`;
-  
-  
+  const utm = {
+    utm_source: urlParams.get("utm_source") || "null",
+    utm_medium: urlParams.get("utm_medium") || "null",
+    utm_content: urlParams.get("utm_content") || "null",
+    utm_campaign: urlParams.get("utm_campaign") || "null",
+  };
 
-  const presend = new FormData();
-  let pass = true;
-  let unfill = [];
-  let idx = 0;
+  //有性別的話 性別顯示
+  if (formData.gender) {
+    const genderTag = `(${formData.gender})`;
+    if (!formData.name.endsWith(genderTag)) {
+      formData.name += genderTag;
+    }
+  }
 
-  // 验证必填字段
+  // 驗證必填欄位
+  const unfill = [];
   for (const [key, value] of Object.entries(formData)) {
-  if (!bypass.includes(key) && (value === "" || value === false)) {
-    unfill.push(formDataRef[key] || key)
-    pass = false
+    if (!bypass.includes(key) && (value === "" || value === false)) {
+      unfill.push(formDataRef[key] || key);
+    }
   }
-  if (key !== "r_verify" && key !== "policyChecked") {
-    presend.append(key, value)
-  }
-}
-  
-  presend.append("utm_source", utmSource);
-  presend.append("utm_medium", utmMedium);
-  presend.append("utm_content", utmContent);
-  presend.append("utm_campaign", utmCampaign);
-  presend.append("message", formData.msg)
-  presend.append("case_code", info.case_code?info.case_code:info.caseid );
-
-  // 如果有必填字段为空，返回
-  if (!pass) {
+  if (unfill.length > 0) {
     toast.error(`「${unfill.join(", ")}」為必填或必選`);
     return;
   }
 
-  // 手机格式验证
+  // 手機格式驗證
   const MobileReg = /^(09)[0-9]{8}$/;
   if (!formData.phone.match(MobileReg)) {
     toast.error("手機格式錯誤 ( 09開頭10位數字 )");
     return;
   }
 
-  // 如果通过验证
-  if (pass && !sending.value) {
   sending.value = true;
   submitted.value = true;
-    
-    fetch(
-      `https://script.google.com/macros/s/AKfycbyQKCOhxPqCrLXWdxsAaAH06Zwz_p6mZ5swK80USQ/exec?name=${formData.name}
-      &phone=${formData.phone}
-      &email=${formData.email}
-      &cityarea=${formData.city}${formData.area}
-      &msg=${formData.room_type}；${formData.msg}
-      &utm_source=${utmSource}
-      &utm_medium=${utmMedium}
-      &utm_content=${utmContent}
-      &utm_campaign=${utmCampaign}
-      &date=${date}
-      &campaign_name=${info.caseName}`,
-      {
-        method: "GET"
-      }
-    );
-    
-   //caseid 在index.js裡設定
-    fetch("https://service-sys.lixin.com.tw/reserve/"+ info.caseid, {
+
+  // 留言：沒填時一律送「無留言」（B 系統留言空白會被擋）
+  const msgText = (formData.msg || "").trim() || "無留言";
+
+  // selectFields（例如購屋預算）組成留言用
+  const extraParts = [];
+  for (const [key, fieldConfig] of Object.entries(selectFields)) {
+    const val = formData[key];
+    if (val) extraParts.push(`${fieldConfig.title || key}：${val}`);
+  }
+  const combinedMsg =
+    extraParts.length > 0
+      ? [...extraParts, `留言：${msgText}`].join(" / ")
+      : msgText;
+
+  // ====================================================
+  // 📦 1. A 系統資料組裝 (leads.lixin - 主要系統)
+  // ====================================================
+  const presendA = {
+    caseId: info.caseid,
+    form: {},
+    validation: {
+      siteKey: info.recaptcha_site_key_v2,
+      recaptchaToken: formData.r_verify,
+    },
+  };
+  for (const [k, v] of Object.entries(formData)) {
+    if (["policyChecked", "r_verify", "msg"].includes(k)) continue;
+    if (v === "" || v === undefined) continue;
+    presendA.form[k] = v;
+  }
+  presendA.form.note = msgText;
+  Object.assign(presendA.form, utm);
+
+  // ====================================================
+  // 📦 2. B 系統資料組裝 (service-sys - 舊系統)
+  // ====================================================
+  const presendB = new FormData();
+  for (const [k, v] of Object.entries(formData)) {
+    if (["policyChecked", "r_verify", "msg"].includes(k)) continue;
+    presendB.append(k, v ?? "");
+  }
+  presendB.append("msg", msgText);
+  presendB.append("message", msgText);
+  Object.entries(utm).forEach(([k, v]) => presendB.append(k, v));
+  presendB.append(
+    "case_code",
+    info.case_code || info.caseid_j || info.caseid || ""
+  );
+
+  // ====================================================
+  // 📦 3. C 系統資料組裝 (Google Apps Script - 備份試算表)
+  // ====================================================
+  const scriptParams = new URLSearchParams();
+  scriptParams.append("name", formData.name || "");
+  scriptParams.append("phone", formData.phone || "");
+  scriptParams.append("email", formData.email || "");
+  scriptParams.append("cityarea", `${formData.city || ""}${formData.area || ""}`);
+  scriptParams.append("msg", combinedMsg);
+  Object.entries(utm).forEach(([k, v]) => scriptParams.append(k, v));
+  // 日期固定台灣時間 (UTC+8)，格式 YYYY-MM-DD HH:mm:ss
+  const t = new Date(Date.now() + 8 * 60 * 60 * 1000);
+  const pad = (n) => String(n).padStart(2, "0");
+  const date = `${t.getUTCFullYear()}-${pad(t.getUTCMonth() + 1)}-${pad(t.getUTCDate())} ${pad(t.getUTCHours())}:${pad(t.getUTCMinutes())}:${pad(t.getUTCSeconds())}`;
+  scriptParams.append("date", date);
+  scriptParams.append("campaign_name", info.caseName || "");
+
+  const scriptUrl = `https://script.google.com/macros/s/AKfycbyQKCOhxPqCrLXWdxsAaAH06Zwz_p6mZ5swK80USQ/exec?${scriptParams.toString()}`;
+
+  // ====================================================
+  // 🚀 發送流程：ABC
+  // ====================================================
+  try {
+    // C：備份，不等待
+    fetch(scriptUrl, {
+      method: "GET",
+      mode: "no-cors",
+      keepalive: true,
+    }).catch(() => {});
+
+    // B：過渡期仍使用，不擋跳轉，但失敗要留紀錄
+    fetch("https://service-sys.lixin.com.tw/reserve/" + (info.caseid_j || info.caseid), {
       method: "POST",
-      body: presend,
-    })
-      .then((response) => {
-        if (response.status === 200) {
-          window.location.href = "formThanks";
-        } else {
-          return response.json().then(err => {
-            console.error("後端錯誤訊息：", err);
-            toast.error(err.message || "提交失敗");
-          });
-        }
-      })
-      .catch((error) => {
-        console.error("傳送失敗：", error);
-        toast.error("無法連線或伺服器錯誤");
-      })
-      .finally(() => {
-        sending.value = false;
-      });
+      body: presendB,
+      keepalive: true,
+    }).catch((e) => console.warn("B 系統送出失敗", e));
+
+    // A：主要系統，等它成功才跳轉
+    const resA = await fetch("https://leads.lixin.com.tw/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(presendA),
+      keepalive: true,
+    });
+
+    if (!resA.ok) throw new Error("A not ok");
+
+    window.location.href = "formThanks";
+  } catch (err) {
+    console.error("A 系統送出失敗:", err);
+    toast.error("送出失敗，請稍後再試");
+    sending.value = false;
+    submitted.value = false;
   }
 };
 </script>
