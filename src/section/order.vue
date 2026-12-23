@@ -548,9 +548,12 @@ if (unfill.length) {
   sending.value = true
   submitted.value = true
 
-  // ======================
-  // A API
-  // ======================
+  // ====================================================
+  // 📦 1. A 系統資料組裝 (leads.lixin - 主要系統)
+  // ====================================================
+  // 留言：沒填時一律送「無留言」（B 系統留言空白會被擋）
+  const msgText = (formData.msg || "").trim() || "無留言"
+
   const presendA = {
     caseId: info.caseid,
     form: {},
@@ -560,88 +563,139 @@ if (unfill.length) {
     }
   }
 
-for (const [k, v] of Object.entries(formData)) {
-  if (["policyChecked", "r_verify"].includes(k)) continue
-  if (k === "area" && !v) continue
-  presendA.form[k] = v
-}
-
-presendA.form.note = formData.msg
-delete presendA.form.msg
-
+  for (const [k, v] of Object.entries(formData)) {
+    if (["policyChecked", "r_verify"].includes(k)) continue
+    if (k === "area" && !v) continue
+    presendA.form[k] = v
+  }
+  presendA.form.note = msgText
+  delete presendA.form.msg
   Object.assign(presendA.form, utm)
 
-// ======================
-// B API
-// ======================
-const presendB = new FormData()
+  // ====================================================
+  // 📦 2. B 系統資料組裝 (service-sys - 舊系統)
+  // ====================================================
+  const presendB = new FormData()
 
-for (const [k, v] of Object.entries(formData)) {
-  if (["policyChecked", "r_verify", "msg"].includes(k)) continue
-  if (k === "area" && !v) continue
+  presendB.append("name", formData.name || "")
+  presendB.append("phone", formData.phone || "")
+  if (formData.email) presendB.append("email", formData.email)
+  if (formData.gender) presendB.append("gender", formData.gender)
+  if (formData.city) presendB.append("city", formData.city)
+  if (formData.area) presendB.append("area", formData.area)
 
-  // B API 欄位對應
-  const apiKey = selectFields[k]?.apiB || k
+  const assignedBFields = {
+    room_type: false,
+    budget: false
+  }
+  const extraFieldsForBMessage = []
 
-  presendB.append(apiKey, v)
-}
+  // 走訪 selectFields 依據 apiB 歸類，多餘項目放入留言
+  for (const [key, fieldConfig] of Object.entries(selectFields)) {
+    const val = formData[key]
+    if (!val) continue
 
-Object.entries(utm).forEach(([k, v]) => presendB.append(k, v))
-presendB.append("message", formData.msg)
+    const label = fieldConfig.title || key
+    const targetBKey = fieldConfig.apiB || key
 
-presendB.append(
-  "case_code",
-  info.case_code || info.caseid_j || info.caseid
-)
-
-
-  // ======================
-  // SUBMIT
-  // ======================
-  const DEBUG_ONLY_A = false  // 👈 測試時開啟，上線前改回 false / true
-
-  try {
-    if (!DEBUG_ONLY_A) {
-      fetch("https://script.google.com/macros/s/AKfycbzqyW-sbiYwNAwunTDkp3ncVcvPnPEkvsUQWswyprd2b1V2u1HQ/exec")
-    }
-
-    const requests = [
-      fetch("https://leads.lixin.com.tw/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(presendA)
-      })
-    ]
-
-    if (!DEBUG_ONLY_A) {
-      requests.push(
-        fetch("https://service-sys.lixin.com.tw/reserve/" + (info.caseid_j || info.caseid), {
-          method: "POST",
-          body: presendB
-        })
-      )
-    }
-
-    const [resA, resB] = await Promise.allSettled(requests)
-
-    const aOk = resA.status === "fulfilled" && resA.value.ok
-    const bOk = DEBUG_ONLY_A ? true : (resB.status === "fulfilled" && resB.value.ok)
-
-    if (!aOk) {
-      console.warn("A API 發送失敗，B 與 Google Script 仍繼續")
-    }
-
-    if (DEBUG_ONLY_A ? aOk : bOk) {
-      window.location.href = "formThanks"
+    if (targetBKey === "room_type" && !assignedBFields.room_type) {
+      presendB.append("room_type", val)
+      assignedBFields.room_type = true
+    } else if (targetBKey === "budget" && !assignedBFields.budget) {
+      presendB.append("budget", val)
+      assignedBFields.budget = true
     } else {
-      toast.error("送出失敗")
+      extraFieldsForBMessage.push(`${label}：${val}`)
     }
+  }
 
+  if (extraFieldsForBMessage.length > 0) {
+    extraFieldsForBMessage.push(`留言：${msgText}`)
+  } else {
+    extraFieldsForBMessage.push(msgText)
+  }
+
+  const combinedBMessage = extraFieldsForBMessage.join(" / ")
+  presendB.append("message", combinedBMessage)
+  presendB.append("msg", combinedBMessage)
+
+  Object.entries(utm).forEach(([k, v]) => presendB.append(k, v))
+  presendB.append(
+    "case_code",
+    info.case_code || info.caseid_j || info.caseid || ""
+  )
+
+  // ====================================================
+  // 📦 3. C 系統資料組裝 (Google Apps Script - 備份試算表)
+  // ====================================================
+  const dynamicMsgParts = []
+
+  for (const [key, fieldConfig] of Object.entries(selectFields)) {
+    const val = formData[key]
+    if (val) {
+      const label = fieldConfig.title || key
+      dynamicMsgParts.push(`${label}：${val}`)
+    }
+  }
+
+  if (dynamicMsgParts.length > 0) {
+    dynamicMsgParts.push(`留言：${msgText}`)
+  } else {
+    dynamicMsgParts.push(msgText)
+  }
+
+  const combinedCMsg = dynamicMsgParts.join(" / ")
+
+  const scriptParams = new URLSearchParams()
+  scriptParams.append("name", formData.name || "")
+  scriptParams.append("phone", formData.phone || "")
+  scriptParams.append("email", formData.email || "")
+  scriptParams.append("cityarea", `${formData.city || ""}${formData.area || ""}`)
+  scriptParams.append("msg", combinedCMsg)
+  Object.entries(utm).forEach(([k, v]) => scriptParams.append(k, v))
+  // 日期固定台灣時間 (UTC+8)，格式 YYYY-MM-DD HH:mm:ss
+  const t = new Date(Date.now() + 8 * 60 * 60 * 1000)
+  const pad = (n) => String(n).padStart(2, "0")
+  const date = `${t.getUTCFullYear()}-${pad(t.getUTCMonth() + 1)}-${pad(t.getUTCDate())} ${pad(t.getUTCHours())}:${pad(t.getUTCMinutes())}:${pad(t.getUTCSeconds())}`
+  scriptParams.append("date", date)
+  scriptParams.append("campaign_name", info.caseName || "")
+
+  const scriptUrl = `https://script.google.com/macros/s/AKfycbyQKCOhxPqCrLXWdxsAaAH06Zwz_p6mZ5swK80USQ/exec?${scriptParams.toString()}`
+
+  // ====================================================
+  // 🚀 發送流程：ABC
+  // ====================================================
+  try {
+    // C：備份，不等待
+    fetch(scriptUrl, {
+      method: "GET",
+      mode: "no-cors",
+      keepalive: true
+    }).catch(() => { })
+
+    // B：過渡期仍使用，不擋跳轉，但失敗要留紀錄
+    fetch("https://service-sys.lixin.com.tw/reserve/" + (info.caseid_j || info.caseid), {
+      method: "POST",
+      body: presendB,
+      keepalive: true
+    }).catch((e) => console.warn("B 系統送出失敗", e))
+
+    // A：主要系統，等它成功才跳轉
+    const resA = await fetch("https://leads.lixin.com.tw/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(presendA),
+      keepalive: true
+    })
+
+    if (!resA.ok) throw new Error("A not ok")
+
+    window.location.href = "formThanks"
   } catch (err) {
-    console.error(err)
-    toast.error("系統錯誤")
-  } finally {
+    console.error("A 系統送出失敗:", err)
+    toast.error("送出失敗，請稍後再試")
     sending.value = false
+    submitted.value = false
   }
 }
 </script>

@@ -1,0 +1,38 @@
+<!--
+src: 'https://luckyforlife3.tw/',
+title: '天好運3｜頂埔捷運500米最強2房｜官網',
+description: '天好運3：雙捷加持，天生好運。挑高3米4耐震建築．科技人的16-23坪智慧宅。接待會館:新北市土城區科技路27號',
+keyword: '天好運3,頂埔建案,板南線建案,土城建案,土城買房',
+image: 'https://luckyforlife3.tw/og.jpg',
+-->
+
+<!-- 基本 SEO 設定 -->
+<title>天好運3｜頂埔捷運500米最強2房｜官網</title>
+<meta name="description" content="天好運3：雙捷加持，天生好運。挑高3米4耐震建築．科技人的16-23坪智慧宅。接待會館:新北市土城區科技路27號">
+<meta name="keywords" content="天好運3,頂埔建案,板南線建案,土城建案,土城買房">
+<link rel="canonical" href="https://luckyforlife3.tw/">
+
+<!-- Open Graph (社群分享 / LINE / Facebook) -->
+<meta property="og:locale" content="zh_TW">
+<meta property="og:type" content="website">
+<meta property="og:title" content="天好運3｜頂埔捷運500米最強2房｜官網">
+<meta property="og:description" content="天好運3：雙捷加持，天生好運。挑高3米4耐震建築．科技人的16-23坪智慧宅。接待會館:新北市土城區科技路27號">
+<meta property="og:site_name" content="天好運3｜頂埔捷運500米最強2房｜官網">
+<meta property="og:url" content="https://luckyforlife3.tw/">
+
+<!-- 社群分享圖片 (LINE / FB 預覽圖) -->
+<meta property="og:image" content="https://luckyforlife3.tw/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="天好運3｜頂埔捷運500米最強2房｜官網">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="天好運3｜頂埔捷運500米最強2房｜官網">
+<meta name="twitter:description" content="天好運3：雙捷加持，天生好運。挑高3米4耐震建築．科技人的16-23坪智慧宅。接待會館:新北市土城區科技路27號">
+<meta name="twitter:image" content="https://luckyforlife3.tw/og.jpg">
+
+<!-- 結構化資料 / Schema.org -->
+<meta itemprop="name" content="天好運3｜頂埔捷運500米最強2房｜官網">
+<meta itemprop="description" content="天好運3：雙捷加持，天生好運。挑高3米4耐震建築．科技人的16-23坪智慧宅。接待會館:新北市土城區科技路27號">
+<meta itemprop="image" content="https://luckyforlife3.tw/og.jpg">
