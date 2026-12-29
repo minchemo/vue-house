@@ -519,21 +519,21 @@ const bypass = [
 ]
 
 //中文對照
-const formDataRef = ref([
-  "姓名", //name
-  "手機", //phone
-  "房型", //room_type
-  "貴賓身分", //budget
-  "性別", //gender
-  "建案", //project
-  "服務專員", //people
-  "信箱", //email
-  "居住縣市", //city
-  "居住地區", //area
-  "備註訊息", //msg
-  "個資告知事項聲明", //policyChecked
-  "機器人驗證", //r_verify
-])
+const formDataRef = {
+  name: "姓名",
+  phone: "手機",
+  room_type: "房型",
+  budget: "貴賓身分",
+  gender: "性別",
+  project: "建案",
+  people: "服務專員",
+  email: "信箱",
+  city: "居住縣市",
+  area: "居住地區",
+  msg: "備註訊息",
+  policyChecked: "個資告知事項聲明",
+  r_verify: "機器人驗證",
+}
 
 const areaList = ref([])
 
@@ -545,54 +545,34 @@ watch(
   }
 )
 
-const onRecaptchaVerify = () => {
-  formData.r_verify = true
+// 新系統：A 系統需要 reCAPTCHA token
+const onRecaptchaVerify = (token) => {
+  formData.r_verify = token
 }
 const onRecaptchaUnVerify = () => {
   formData.r_verify = false
 }
 
-const send = () => {
+const send = async () => {
+  if (sending.value) return
+
   const urlParams = new URLSearchParams(window.location.search)
-  const utmSource = urlParams.get("utm_source")
-  const utmMedium = urlParams.get("utm_medium")
-  const utmContent = urlParams.get("utm_content")
-  const utmCampaign = urlParams.get("utm_campaign")
-  const time = new Date()
-  const year = time.getFullYear()
-  const month = time.getMonth() + 1
-  const day = time.getDate()
-  const hour = time.getHours()
-  const min = time.getMinutes()
-  const sec = time.getSeconds()
-  const date = `${year}-${month}-${day} ${hour}:${min}:${sec}`
-
-  const presend = new FormData()
-  let pass = true
-  let unfill = []
-  let idx = 0
-
-  //驗證
-  for (const [key, value] of Object.entries(formData)) {
-    if (!bypass.includes(key)) {
-      if (value == "" || value == false) {
-        unfill.push(formDataRef.value[idx])
-      }
-    }
-
-    idx++
-
-    presend.append(key, value)
+  const utm = {
+    utm_source: urlParams.get("utm_source") || "null",
+    utm_medium: urlParams.get("utm_medium") || "null",
+    utm_content: urlParams.get("utm_content") || "null",
+    utm_campaign: urlParams.get("utm_campaign") || "null",
   }
 
-  presend.append("utm_source", utmSource)
-  presend.append("utm_medium", utmMedium)
-  presend.append("utm_content", utmContent)
-  presend.append("utm_campaign", utmCampaign)
+  //驗證
+  const unfill = []
+  for (const [key, value] of Object.entries(formData)) {
+    if (bypass.includes(key)) continue
+    if (value === "" || value === false) unfill.push(formDataRef[key])
+  }
 
   //有未填寫
   if (unfill.length > 0) {
-    pass = false
     toast.error(`「${unfill.join(", ")}」為必填或必選`)
     return
   }
@@ -600,44 +580,119 @@ const send = () => {
   //手機驗證
   const MobileReg = /^(09)[0-9]{8}$/
   if (!formData.phone.match(MobileReg)) {
-    pass = false
     toast.error(`手機格式錯誤 ( 09開頭10位數字 )`)
     return
   }
 
-  if (pass && !sending.value) {
-    sending.value = true
-    fetch(
-      `https://script.google.com/macros/s/AKfycbyQKCOhxPqCrLXWdxsAaAH06Zwz_p6mZ5swK80USQ/exec?name=${formData.name}(${formData.gender})
-      &phone=${formData.phone}
-      &budget=${formData.budget}
-      &people=${formData.people}
-      &project=${formData.project}
-      &email=${formData.email}
-      &cityarea=${formData.city}
-      &msg=${formData.budget}；${formData.room_type}；${formData.msg}
-      &utm_source=${utmSource}
-      &utm_medium=${utmMedium}
-      &utm_content=${utmContent}
-      &utm_campaign=${utmCampaign}
-      &date=${date}
-      &campaign_name=${info.caseName}-vip`,
-      {
-        method: "GET",
-      }
-    )
- //${formData.area}
-    fetch("contact-form.php", {
+  sending.value = true
+
+  // 姓名加上性別（例如：王小明(先生)）
+  const fullName = formData.gender ? `${formData.name}(${formData.gender})` : formData.name
+
+  // 留言：沒填時一律送「無留言」（B 系統留言空白會被擋）
+  const msgText = (formData.msg || "").trim() || "無留言"
+
+  // 貴賓身分 / 房型 組成留言用
+  const extraParts = []
+  if (formData.budget) extraParts.push(`${formDataRef.budget}：${formData.budget}`)
+  if (formData.room_type) extraParts.push(`${formDataRef.room_type}：${formData.room_type}`)
+  const combinedMsg = extraParts.length > 0
+    ? [...extraParts, `留言：${msgText}`].join(" / ")
+    : msgText
+
+  // ====================================================
+  // 📦 1. A 系統資料組裝 (leads.lixin - 主要系統)
+  // ====================================================
+  const presendA = {
+    caseId: info.caseid,
+    form: {
+      name: fullName,
+      phone: formData.phone,
+      note: msgText,
+      ...utm,
+    },
+    validation: {
+      siteKey: info.recaptcha_site_key_v2,
+      recaptchaToken: formData.r_verify,
+    },
+  }
+  if (formData.gender) presendA.form.gender = formData.gender
+  if (formData.city) presendA.form.city = formData.city
+  if (formData.area) presendA.form.area = formData.area
+  if (formData.room_type) presendA.form.room_type = formData.room_type
+  if (formData.budget) presendA.form.budget = formData.budget
+
+  // ====================================================
+  // 📦 2. B 系統資料組裝 (service-sys - 舊系統)
+  // ====================================================
+  const presendB = new FormData()
+  presendB.append("name", fullName)
+  presendB.append("phone", formData.phone || "")
+  if (formData.gender) presendB.append("gender", formData.gender)
+  if (formData.city) presendB.append("city", formData.city)
+  if (formData.area) presendB.append("area", formData.area)
+  if (formData.room_type) presendB.append("room_type", formData.room_type)
+  if (formData.budget) presendB.append("budget", formData.budget)
+  presendB.append("message", combinedMsg)
+  presendB.append("msg", combinedMsg)
+  Object.entries(utm).forEach(([k, v]) => presendB.append(k, v))
+  presendB.append(
+    "case_code",
+    info.case_code || info.caseid_j || info.caseid || ""
+  )
+
+  // ====================================================
+  // 📦 3. C 系統資料組裝 (Google Apps Script - 備份試算表)
+  // ====================================================
+  const scriptParams = new URLSearchParams()
+  scriptParams.append("name", fullName)
+  scriptParams.append("phone", formData.phone || "")
+  scriptParams.append("email", formData.email || "")
+  scriptParams.append("cityarea", `${formData.city || ""}${formData.area || ""}`)
+  scriptParams.append("msg", combinedMsg)
+  Object.entries(utm).forEach(([k, v]) => scriptParams.append(k, v))
+  // 日期固定台灣時間 (UTC+8)，格式 YYYY-MM-DD HH:mm:ss
+  const t = new Date(Date.now() + 8 * 60 * 60 * 1000)
+  const pad = (n) => String(n).padStart(2, "0")
+  const date = `${t.getUTCFullYear()}-${pad(t.getUTCMonth() + 1)}-${pad(t.getUTCDate())} ${pad(t.getUTCHours())}:${pad(t.getUTCMinutes())}:${pad(t.getUTCSeconds())}`
+  scriptParams.append("date", date)
+  scriptParams.append("campaign_name", info.caseNameC || info.caseName || "")
+
+  const scriptUrl = `https://script.google.com/macros/s/AKfycbyQKCOhxPqCrLXWdxsAaAH06Zwz_p6mZ5swK80USQ/exec?${scriptParams.toString()}`
+
+  // ====================================================
+  // 🚀 發送流程：ABC
+  // ====================================================
+  try {
+    // C：備份，不等待
+    fetch(scriptUrl, {
+      method: "GET",
+      mode: "no-cors",
+      keepalive: true,
+    }).catch(() => { })
+
+    // B：過渡期仍使用，不擋跳轉，但失敗要留紀錄
+    fetch("https://service-sys.lixin.com.tw/reserve/" + (info.caseid_j || info.caseid), {
       method: "POST",
-      body: presend,
-    }).then((response) => {
-      if (response.status === 200) {
-        window.location.href = "formThanks"
-      }
-      sending.value = false
+      body: presendB,
+      keepalive: true,
+    }).catch((e) => console.warn("B 系統送出失敗", e))
+
+    // A：主要系統，等它成功才跳轉
+    const resA = await fetch("https://leads.lixin.com.tw/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(presendA),
+      keepalive: true,
     })
 
-    // toast.success(`表單已送出，感謝您的填寫`)
+    if (!resA.ok) throw new Error("A not ok")
+
+    window.location.href = "formThanks"
+  } catch (err) {
+    console.error("A 系統送出失敗:", err)
+    toast.error("送出失敗，請稍後再試")
+    sending.value = false
   }
 }
 </script>

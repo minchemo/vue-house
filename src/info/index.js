@@ -1,6 +1,9 @@
 const caseName = "國泰13期"
 
 export default {
+  caseid: "52d1a551-fd9e-4125-9e06-6bb7047794dd", // 新發信系統 A/B 共用
+  case_code: "13th-vip", // B 系統舊案代號
+  caseNameC: caseName + "-vip", // C（GAS 備份）campaign_name，沿用原本的 -vip
   meta: {
     title: caseName,
     description: caseName,
@@ -32,8 +35,8 @@ export default {
     
   ],
   gtmCode: ["GTM-T6CZVTGJ"], // 可放置多個
-  recaptcha_site_key_v2: "6LdbrqAmAAAAAPj2D_6cBbflea1livK9Uud4FGmN", //主3
-  //recaptcha_site_key_v2: "6Lep-78UAAAAAMaZLtddpvpixEb8cqu7v7758gLz", //主1
+  recaptcha_site_key_v2: "6Lep-78UAAAAAMaZLtddpvpixEb8cqu7v7758gLz", //主1
+  //recaptcha_site_key_v2: "6LdbrqAmAAAAAPj2D_6cBbflea1livK9Uud4FGmN", //主3
   //recaptcha_site_key_v2: "6LfGUjEaAAAAANYvhZQx5imGm23pRt0V-rOvkpNC", //主2
   recaptcha_site_key: "6Lck-L8UAAAAABxfvNA1NJuBrdl3iLFc3GkudC8s", // recaptcha v3
   recaptcha_user_token: "6Lck-L8UAAAAAIcvenwGDl8_Q1tKbrEYsKuriePa",

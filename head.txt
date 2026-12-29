@@ -1,0 +1,38 @@
+<!--
+src: 'https://13th-vip.cathayred.tw/',
+title: '國泰13期｜找回生活的原點｜官網',
+description: '近三萬坪綠意盎然，鄰近好市多、IKEA、文心秀泰，串接中山醫、大慶雙鐵、台中高鐵，美好與未來交織相連。',
+keyword: '國泰13期,南屯買房,13期買房,國泰南屯,國泰台中',
+image: 'https://13th-vip.cathayred.tw/og.jpg',
+-->
+
+<!-- 基本 SEO 設定 -->
+<title>國泰13期｜找回生活的原點｜官網</title>
+<meta name="description" content="近三萬坪綠意盎然，鄰近好市多、IKEA、文心秀泰，串接中山醫、大慶雙鐵、台中高鐵，美好與未來交織相連。">
+<meta name="keywords" content="國泰13期,南屯買房,13期買房,國泰南屯,國泰台中">
+<link rel="canonical" href="https://13th-vip.cathayred.tw/">
+
+<!-- Open Graph (社群分享 / LINE / Facebook) -->
+<meta property="og:locale" content="zh_TW">
+<meta property="og:type" content="website">
+<meta property="og:title" content="國泰13期｜找回生活的原點｜官網">
+<meta property="og:description" content="近三萬坪綠意盎然，鄰近好市多、IKEA、文心秀泰，串接中山醫、大慶雙鐵、台中高鐵，美好與未來交織相連。">
+<meta property="og:site_name" content="國泰13期｜找回生活的原點｜官網">
+<meta property="og:url" content="https://13th-vip.cathayred.tw/">
+
+<!-- 社群分享圖片 (LINE / FB 預覽圖) -->
+<meta property="og:image" content="https://13th-vip.cathayred.tw/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="國泰13期｜找回生活的原點｜官網">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="國泰13期｜找回生活的原點｜官網">
+<meta name="twitter:description" content="近三萬坪綠意盎然，鄰近好市多、IKEA、文心秀泰，串接中山醫、大慶雙鐵、台中高鐵，美好與未來交織相連。">
+<meta name="twitter:image" content="https://13th-vip.cathayred.tw/og.jpg">
+
+<!-- 結構化資料 / Schema.org -->
+<meta itemprop="name" content="國泰13期｜找回生活的原點｜官網">
+<meta itemprop="description" content="近三萬坪綠意盎然，鄰近好市多、IKEA、文心秀泰，串接中山醫、大慶雙鐵、台中高鐵，美好與未來交織相連。">
+<meta itemprop="image" content="https://13th-vip.cathayred.tw/og.jpg">
